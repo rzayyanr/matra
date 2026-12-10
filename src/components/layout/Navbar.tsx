@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { buildWhatsAppUrl, navItems, siteConfig } from "@/config/site";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { navItems } from "@/config/navigation";
 import { MatraLogo } from "@/components/brand/MatraLogo";
 import { useDemoModal } from "@/components/modal/DemoModalProvider";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
@@ -49,13 +51,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#EAEAEA] bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-[1760px] items-center justify-between px-4 sm:px-6 lg:w-[94%] lg:px-10 xl:px-14 2xl:h-[72px] 2xl:px-16">
-        <a
-          href="#"
+        <Link
+          href="/"
           aria-label="Matra beranda"
           className="inline-flex items-center focus:outline-none"
         >
           <MatraLogo size={24} />
-        </a>
+        </Link>
 
         <nav
           aria-label="Navigasi utama"
@@ -109,6 +111,8 @@ export function Navbar() {
                           <a
                             key={link.label}
                             href={link.href}
+                            target={link.newTab ? "_blank" : undefined}
+                            rel={link.newTab ? "noopener noreferrer" : undefined}
                             onClick={() => setOpenMenu(null)}
                             className="block rounded-lg px-3 py-3 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
                           >
@@ -126,13 +130,13 @@ export function Navbar() {
                 </AnimatePresence>
               </div>
             ) : (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="text-sm text-[#525252] transition-colors hover:text-[#0A0A0A]"
               >
                 {item.label}
-              </a>
+              </Link>
             )
           )}
         </nav>
@@ -191,6 +195,8 @@ export function Navbar() {
                         <a
                           key={link.label}
                           href={link.href}
+                          target={link.newTab ? "_blank" : undefined}
+                          rel={link.newTab ? "noopener noreferrer" : undefined}
                           onClick={() => setMobileOpen(false)}
                           className="rounded-md px-3 py-2 transition-colors hover:bg-[#FAFAFA]"
                         >
@@ -205,14 +211,14 @@ export function Navbar() {
                       <div className="my-2 h-px bg-[#EAEAEA]" />
                     </div>
                   ) : (
-                    <a
+                    <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className="rounded-md px-3 py-2 text-sm text-[#525252] transition-colors hover:bg-[#FAFAFA] hover:text-[#0A0A0A]"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   )
                 )}
               </nav>

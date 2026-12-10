@@ -1,4 +1,4 @@
-import { visionData } from "@/data/landing";
+import { principlesData } from "@/data/landing";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { EngineeringPrinciplesPanel } from "./EngineeringPrinciplesPanel";
 
@@ -17,7 +17,7 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-10">
-          <EngineeringPrinciplesPanel items={visionData.items} />
+          <EngineeringPrinciplesPanel items={principlesData.items} />
         </Reveal>
       </div>
     </section>

@@ -1,10 +1,7 @@
 import React from "react";
-import {
-  buildWhatsAppUrl,
-  navItems,
-  siteConfig,
-  type NavLinkItem,
-} from "@/config/site";
+import Link from "next/link";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { navItems, type NavLinkItem } from "@/config/navigation";
 import { MatraLogo } from "@/components/brand/MatraLogo";
 
 export function Footer() {
@@ -31,36 +28,36 @@ export function Footer() {
               <h3 className="text-xs font-medium text-[#0A0A0A]">Solusi</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#525252]">
                 <li>
-                  <a
-                    href="#platform"
+                  <Link
+                    href="/#platform"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
                     ERP & Inventori
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#platform"
+                  <Link
+                    href="/#platform"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
                     CRM & Penjualan
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#layanan"
+                  <Link
+                    href="/#layanan"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
                     Sistem Custom
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#layanan"
+                  <Link
+                    href="/#layanan"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
                     Landing Page Bisnis
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -72,12 +69,12 @@ export function Footer() {
                   .filter((item): item is NavLinkItem => "href" in item)
                   .map((link) => (
                     <li key={link.href}>
-                      <a
+                      <Link
                         href={link.href}
                         className="transition-colors hover:text-[#0A0A0A]"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
               </ul>
