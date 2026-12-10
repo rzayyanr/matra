@@ -1,13 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  ArrowUpRight,
-  Blocks,
-  Check,
-  LayoutGrid,
-  Terminal,
-} from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { customServicesData } from "@/data/landing";
 import { useDemoModal } from "@/components/modal/DemoModalProvider";
 import {
@@ -16,8 +10,6 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { ServiceVisual } from "./ServiceVisuals";
-
-const PRINCIPLE_ICONS = [Blocks, LayoutGrid, Terminal] as const;
 
 export function CustomServices() {
   const { openDemoModal } = useDemoModal();
@@ -93,36 +85,6 @@ export function CustomServices() {
           ))}
         </StaggerContainer>
 
-        {/* Engineering Principles strip with crisp monochrome icons */}
-        <Reveal
-          delay={0.1}
-          className="mt-10 rounded-xl border border-[#EAEAEA] bg-[#FAFAFA] p-6 sm:p-8"
-        >
-          <p className="font-mono text-xs text-[#737373]">
-            {customServicesData.principlesTitle}
-          </p>
-          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-            {customServicesData.principles.map((principle, index) => {
-              const Icon = PRINCIPLE_ICONS[index] ?? Blocks;
-              return (
-                <div
-                  key={principle.title}
-                  className="-m-3.5 rounded-lg border border-transparent p-3.5 transition-colors duration-200 hover:border-[#EAEAEA] hover:bg-white"
-                >
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#EAEAEA] bg-white text-[#0A0A0A]">
-                    <Icon className="h-4 w-4" strokeWidth={1.5} />
-                  </div>
-                  <h4 className="mt-3 text-sm font-semibold text-[#0A0A0A]">
-                    {principle.title}
-                  </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
-                    {principle.detail}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

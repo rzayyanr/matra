@@ -350,8 +350,10 @@ export const customServicesData = {
       defaultNeed: "ERP",
     },
   ] as CustomServiceItem[],
-  principlesTitle: "Standar Engineering Matra",
-  principles: [
+};
+
+export const visionData = {
+  items: [
     {
       title: "Arsitektur yang siap bertumbuh",
       detail:
@@ -368,7 +370,29 @@ export const customServicesData = {
         "Tanpa perantara berlapis. Anda berdiskusi langsung dengan engineer yang merancang dan membangun sistem Anda.",
     },
   ],
-};
+} as const;
+
+export const partnersData = {
+  eyebrow: "Klien & Partner",
+  title: "Yang membangun bersama kami.",
+  description:
+    "Bisnis, sekolah, dan komunitas yang memakai sistem Matra atau berkolaborasi dalam program bersama.",
+  visibleCount: 7,
+  partners: [
+    { id: "partner-1", role: "Business Incubator" },
+    { id: "partner-2", role: "Digital Partner" },
+    { id: "partner-3", role: "Digital Partner" },
+    { id: "partner-4", role: "Digital Partner" },
+    { id: "partner-5", role: "Education Partner" },
+    { id: "partner-6", role: "Education Partner" },
+    { id: "partner-7", role: "Digital Partner" },
+    { id: "partner-8", role: "Digital Partner" },
+    { id: "partner-9", role: "Digital Partner" },
+    { id: "partner-10", role: "Education Partner" },
+    { id: "partner-11", role: "Digital Partner" },
+    { id: "partner-12", role: "Digital Partner" },
+  ],
+} as const;
 
 export const faqData = {
   eyebrow: "Pertanyaan Umum",

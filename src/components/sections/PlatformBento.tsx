@@ -75,21 +75,27 @@ function SignalRollerTrack({ hidden = false }: { hidden?: boolean }) {
 export function PlatformBento() {
   const [activeErpStage, setActiveErpStage] = useState(0);
   const [activeRuleStep, setActiveRuleStep] = useState(0);
+  const [ruleAutoplay, setRuleAutoplay] = useState(true);
 
   useEffect(() => {
     const erpTimer = window.setInterval(() => {
       setActiveErpStage((prev) => (prev + 1) % ERP_FLOW_NODES.length);
     }, 2400);
 
+    return () => window.clearInterval(erpTimer);
+  }, []);
+
+  useEffect(() => {
+    if (!ruleAutoplay) {
+      return;
+    }
+
     const ruleTimer = window.setInterval(() => {
       setActiveRuleStep((prev) => (prev + 1) % AUTOMATION_RULES.length);
     }, 2200);
 
-    return () => {
-      window.clearInterval(erpTimer);
-      window.clearInterval(ruleTimer);
-    };
-  }, []);
+    return () => window.clearInterval(ruleTimer);
+  }, [ruleAutoplay]);
 
   return (
     <section
@@ -297,18 +303,25 @@ export function PlatformBento() {
                       </span>
                     </div>
 
-                    <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors duration-200 ${
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveRuleStep(index);
+                        setRuleAutoplay(false);
+                      }}
+                      aria-pressed={isActive}
+                      aria-label={`${rule.label} ${rule.value}: ${rule.status}`}
+                      className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A] ${
                         isActive
                           ? "bg-[#0A0A0A] text-white"
-                          : "border border-[#EAEAEA] bg-[#FAFAFA] text-[#737373]"
+                          : "border border-[#EAEAEA] bg-[#FAFAFA] text-[#737373] hover:border-[#D4D4D4] hover:text-[#0A0A0A]"
                       }`}
                     >
                       {isActive && (
                         <Check className="h-2.5 w-2.5" strokeWidth={2} />
                       )}
                       {rule.status}
-                    </span>
+                    </button>
                   </motion.div>
                 );
               })}
