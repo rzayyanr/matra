@@ -1,13 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { heroData } from "@/data/landing";
 import { useDemoModal } from "@/components/modal/DemoModalProvider";
@@ -19,7 +14,6 @@ export function HeroSection() {
   const { openDemoModal } = useDemoModal();
   const whatsappUrl = buildWhatsAppUrl(siteConfig.defaultWhatsAppMessage);
   const previewWrapperRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: previewWrapperRef,
@@ -85,28 +79,6 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Quiet scroll cue to preview below the fold */}
-        <motion.a
-          href="#preview"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.32 }}
-          className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#EAEAEA] bg-white/90 px-3.5 py-1.5 text-xs text-[#525252] backdrop-blur-xs transition-colors hover:border-[#D4D4D4] hover:text-[#0A0A0A] sm:inline-flex"
-        >
-          <span>Lihat simulasi sistem</span>
-          <motion.span
-            animate={shouldReduceMotion ? { y: 0 } : { y: [0, 3, 0] }}
-            transition={{
-              repeat: Infinity,
-              duration: 2.2,
-              ease: "easeInOut",
-            }}
-            className="inline-flex"
-            aria-hidden="true"
-          >
-            <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
-          </motion.span>
-        </motion.a>
       </section>
 
       {/* Band 2: Interactive Workspace Preview below the fold inside widescreen rails */}
