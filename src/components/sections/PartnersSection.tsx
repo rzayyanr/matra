@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { partnersData } from "@/data/landing";
 import { EASE_OUT_EXPO, Reveal } from "@/components/motion/MotionPrimitives";
@@ -50,14 +51,20 @@ export function PartnersSection() {
         <Reveal delay={0.1} className="mt-10">
           <div className="grid grid-cols-2 border-l border-t border-[#EAEAEA] md:grid-cols-4">
             {visiblePartners.map((partner) => (
-              <div
+              <Link
                 key={partner.id}
-                className="flex min-h-[148px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8"
+                href={`/partner/${partner.slug}`}
+                aria-label={`Buka halaman ${partner.name || partner.role}`}
+                className="group flex min-h-[148px] flex-col items-center justify-center gap-1.5 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
               >
                 <span className="font-mono text-[11px] text-[#737373]">
                   {partner.role}
                 </span>
-              </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  Lihat
+                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+                </span>
+              </Link>
             ))}
 
             <button
@@ -126,14 +133,21 @@ export function PartnersSection() {
 
               <div className="mt-6 grid grid-cols-2 border-l border-t border-[#EAEAEA] sm:grid-cols-3">
                 {hiddenPartners.map((partner) => (
-                  <div
+                  <Link
                     key={partner.id}
-                    className="flex min-h-[128px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8"
+                    href={`/partner/${partner.slug}`}
+                    onClick={() => setMoreOpen(false)}
+                    aria-label={`Buka halaman ${partner.name || partner.role}`}
+                    className="group flex min-h-[128px] flex-col items-center justify-center gap-1.5 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
                   >
                     <span className="font-mono text-xs text-[#737373]">
                       {partner.role}
                     </span>
-                  </div>
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                      Lihat
+                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+                    </span>
+                  </Link>
                 ))}
               </div>
             </motion.div>

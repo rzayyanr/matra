@@ -352,7 +352,7 @@ export const customServicesData = {
   ] as CustomServiceItem[],
 };
 
-export const visionData = {
+export const principlesData = {
   items: [
     {
       title: "Arsitektur yang siap bertumbuh",
@@ -379,18 +379,18 @@ export const partnersData = {
     "Bisnis, sekolah, dan komunitas yang memakai sistem Matra atau berkolaborasi dalam program bersama.",
   visibleCount: 7,
   partners: [
-    { id: "partner-1", role: "Business Incubator" },
-    { id: "partner-2", role: "Digital Partner" },
-    { id: "partner-3", role: "Digital Partner" },
-    { id: "partner-4", role: "Digital Partner" },
-    { id: "partner-5", role: "Education Partner" },
-    { id: "partner-6", role: "Education Partner" },
-    { id: "partner-7", role: "Digital Partner" },
-    { id: "partner-8", role: "Digital Partner" },
-    { id: "partner-9", role: "Digital Partner" },
-    { id: "partner-10", role: "Education Partner" },
-    { id: "partner-11", role: "Digital Partner" },
-    { id: "partner-12", role: "Digital Partner" },
+    { id: "partner-1", slug: "mitra-1", name: "", role: "Business Incubator", about: "", built: "" },
+    { id: "partner-2", slug: "mitra-2", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-3", slug: "mitra-3", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-4", slug: "mitra-4", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-5", slug: "mitra-5", name: "", role: "Education Partner", about: "", built: "" },
+    { id: "partner-6", slug: "mitra-6", name: "", role: "Education Partner", about: "", built: "" },
+    { id: "partner-7", slug: "mitra-7", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-8", slug: "mitra-8", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-9", slug: "mitra-9", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-10", slug: "mitra-10", name: "", role: "Education Partner", about: "", built: "" },
+    { id: "partner-11", slug: "mitra-11", name: "", role: "Digital Partner", about: "", built: "" },
+    { id: "partner-12", slug: "mitra-12", name: "", role: "Digital Partner", about: "", built: "" },
   ],
 } as const;
 
