@@ -8,17 +8,50 @@ export interface DemoRequestPayload {
   notes?: string;
 }
 
+/**
+ * Nomor WhatsApp bisnis Matra, format internasional tanpa tanda + atau spasi.
+ * Ubah lewat NEXT_PUBLIC_WHATSAPP_NUMBER di environment deploy (lihat
+ * .env.example); fallback ini dipakai bila variabel tidak diisi atau tidak valid.
+ * Nilai di-inline ke bundle browser saat build.
+ */
+const DEFAULT_WHATSAPP_NUMBER = "62811878525";
+
+function normalizeWhatsAppNumber(value: string | undefined): string {
+  const digits = (value ?? "").replace(/\D/g, "");
+  return digits.length >= 9 ? digits : DEFAULT_WHATSAPP_NUMBER;
+}
+
+function formatWhatsAppDisplay(digits: string): string {
+  if (!digits.startsWith("62")) {
+    return `+${digits}`;
+  }
+
+  const local = digits.slice(2);
+  const groups =
+    local.length === 9
+      ? [local.slice(0, 3), local.slice(3, 6), local.slice(6)]
+      : local.length === 10 || local.length === 11
+        ? [local.slice(0, 3), local.slice(3, 7), local.slice(7)]
+        : null;
+
+  return groups ? `+62 ${groups.join("-")}` : `+62 ${local}`;
+}
+
+const whatsappNumber = normalizeWhatsAppNumber(
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+);
+
 export const siteConfig = {
   name: "Matra",
   tagline: "Platform ERP, CRM & Transformasi Digital untuk Bisnis Indonesia",
   description:
     "Matra membantu bisnis berkembang di Indonesia beralih dari spreadsheet terpecah ke platform ERP, CRM, sistem operasional custom, dan landing page yang rapi dan terukur.",
   /**
-   * Ganti nomor WhatsApp berikut dengan nomor WhatsApp bisnis Matra Anda
+   * Nomor WhatsApp bisnis Matra
    * (format internasional tanpa tanda + atau spasi, contoh: 6281234567890).
    */
-  whatsappNumber: "6281200000000",
-  whatsappDisplay: "+62 812-0000-0000",
+  whatsappNumber,
+  whatsappDisplay: formatWhatsAppDisplay(whatsappNumber),
   email: "halo@matra.id",
   location: "Jakarta, Indonesia",
   defaultWhatsAppMessage:
