@@ -40,9 +40,9 @@ export function PartnersSection() {
           <p className="font-mono text-xs text-[#737373]">
             {partnersData.eyebrow}
           </p>
-          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
+          <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
             {partnersData.title}
-          </h2>
+          </h1>
           <p className="mt-4 text-base leading-relaxed text-[#525252]">
             {partnersData.description}
           </p>

@@ -116,11 +116,9 @@ export function Navbar() {
                     >
                       <div className="rounded-xl border border-[#EAEAEA] bg-white p-2 shadow-[0_18px_40px_-28px_rgba(10,10,10,0.35)]">
                         {item.items.map((link) => (
-                          <a
+                          <Link
                             key={link.label}
                             href={link.href}
-                            target={link.newTab ? "_blank" : undefined}
-                            rel={link.newTab ? "noopener noreferrer" : undefined}
                             onClick={() => setOpenMenu(null)}
                             className="block rounded-lg px-3 py-3 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
                           >
@@ -130,7 +128,7 @@ export function Navbar() {
                             <span className="mt-0.5 block text-[13px] leading-snug text-[#737373]">
                               {link.description}
                             </span>
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     </motion.div>
@@ -200,11 +198,9 @@ export function Navbar() {
                         {item.label}
                       </p>
                       {item.items.map((link) => (
-                        <a
+                        <Link
                           key={link.label}
                           href={link.href}
-                          target={link.newTab ? "_blank" : undefined}
-                          rel={link.newTab ? "noopener noreferrer" : undefined}
                           onClick={() => setMobileOpen(false)}
                           className="rounded-md px-3 py-2 transition-colors hover:bg-[#FAFAFA]"
                         >
@@ -214,7 +210,7 @@ export function Navbar() {
                           <span className="block text-xs text-[#737373]">
                             {link.description}
                           </span>
-                        </a>
+                        </Link>
                       ))}
                       <div className="my-2 h-px bg-[#EAEAEA]" />
                     </div>

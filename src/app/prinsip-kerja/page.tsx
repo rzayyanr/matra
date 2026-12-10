@@ -20,9 +20,9 @@ export default function PrinsipKerjaPage() {
           <div className="mx-auto w-full max-w-[1760px] border-x border-transparent px-4 py-20 sm:px-6 sm:py-24 lg:w-[94%] lg:border-[#EAEAEA] lg:px-10 lg:py-28 xl:px-14 2xl:px-16">
             <Reveal className="max-w-2xl xl:max-w-3xl">
               <p className="font-mono text-xs text-[#737373]">Prinsip Kerja</p>
-              <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
+              <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
                 Cara kami membangun dan merawat sistem.
-              </h2>
+              </h1>
               <p className="mt-4 text-base leading-relaxed text-[#525252]">
                 Tiga prinsip yang kami pegang di setiap proyek ERP, CRM, dan
                 sistem custom.

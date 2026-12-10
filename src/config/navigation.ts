@@ -7,7 +7,6 @@ export interface NavGroupLinkItem {
   label: string;
   description: string;
   href: string;
-  newTab?: boolean;
 }
 
 export interface NavGroupItem {
@@ -29,19 +28,16 @@ export const navItems: NavItem[] = [
         label: "Tentang Matra",
         description: "Siapa kami dan apa yang kami lakukan",
         href: "/tentang",
-        newTab: true,
       },
       {
         label: "Prinsip Kerja",
         description: "Cara kami membangun dan merawat sistem",
         href: "/prinsip-kerja",
-        newTab: true,
       },
       {
         label: "Partner Kami",
         description: "Klien dan mitra yang membangun bersama kami",
         href: "/partner",
-        newTab: true,
       },
     ],
   },
