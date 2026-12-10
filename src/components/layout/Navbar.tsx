@@ -54,6 +54,14 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="Matra beranda"
+          onClick={(event) => {
+            if (window.location.pathname !== "/") {
+              return;
+            }
+            event.preventDefault();
+            window.history.replaceState(null, "", "/");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="inline-flex items-center focus:outline-none"
         >
           <MatraLogo size={24} />
