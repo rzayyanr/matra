@@ -1,5 +1,10 @@
 import React from "react";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import {
+  buildWhatsAppUrl,
+  navItems,
+  siteConfig,
+  type NavLinkItem,
+} from "@/config/site";
 import { MatraLogo } from "@/components/brand/MatraLogo";
 
 export function Footer() {
@@ -63,16 +68,18 @@ export function Footer() {
             <div>
               <h3 className="text-xs font-medium text-[#0A0A0A]">Navigasi</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#525252]">
-                {siteConfig.navLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="transition-colors hover:text-[#0A0A0A]"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
+                {navItems
+                  .filter((item): item is NavLinkItem => "href" in item)
+                  .map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className="transition-colors hover:text-[#0A0A0A]"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
               </ul>
             </div>
 

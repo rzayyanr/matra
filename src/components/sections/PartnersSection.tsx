@@ -1,0 +1,145 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { partnersData } from "@/data/landing";
+import { EASE_OUT_EXPO, Reveal } from "@/components/motion/MotionPrimitives";
+
+export function PartnersSection() {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const visiblePartners = partnersData.partners.slice(
+    0,
+    partnersData.visibleCount
+  );
+  const hiddenPartners = partnersData.partners.slice(partnersData.visibleCount);
+
+  useEffect(() => {
+    if (!moreOpen) {
+      return;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [moreOpen]);
+
+  return (
+    <section
+      id="partner"
+      className="border-b border-[#EAEAEA] bg-white scroll-mt-16"
+    >
+      <div className="mx-auto w-full max-w-[1760px] border-x border-transparent px-4 py-20 sm:px-6 sm:py-24 lg:w-[94%] lg:border-[#EAEAEA] lg:px-10 lg:py-28 xl:px-14 2xl:px-16">
+        <Reveal className="max-w-2xl xl:max-w-3xl">
+          <p className="font-mono text-xs text-[#737373]">
+            {partnersData.eyebrow}
+          </p>
+          <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
+            {partnersData.title}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#525252]">
+            {partnersData.description}
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.1} className="mt-10">
+          <div className="grid grid-cols-2 border-l border-t border-[#EAEAEA] md:grid-cols-4">
+            {visiblePartners.map((partner) => (
+              <div
+                key={partner.id}
+                className="flex min-h-[148px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8"
+              >
+                <span className="font-mono text-[11px] text-[#737373]">
+                  {partner.role}
+                </span>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              aria-expanded={moreOpen}
+              aria-controls="partners-more-dialog"
+              aria-label={`Lihat ${hiddenPartners.length} partner lainnya`}
+              className="flex min-h-[148px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+            >
+              <span className="text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                {hiddenPartners.length}+
+              </span>
+            </button>
+          </div>
+        </Reveal>
+      </div>
+
+      <AnimatePresence>
+        {moreOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/40 p-4 backdrop-blur-[2px]"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                setMoreOpen(false);
+              }
+            }}
+          >
+            <motion.div
+              id="partners-more-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="partners-more-title"
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+              className="w-full max-w-3xl rounded-xl border border-[#EAEAEA] bg-white p-6 sm:p-11"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#EAEAEA] pb-6">
+                <div>
+                  <h2
+                    id="partners-more-title"
+                    className="text-2xl font-semibold tracking-[-0.025em] text-[#0A0A0A]"
+                  >
+                    +{hiddenPartners.length} partner lainnya
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525252]">
+                    Bisnis dan komunitas lain yang juga membangun bersama Matra.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen(false)}
+                  aria-label="Tutup dialog"
+                  autoFocus
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#EAEAEA] text-[#525252] transition-colors hover:border-[#D4D4D4] hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.5} />
+                </button>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 border-l border-t border-[#EAEAEA] sm:grid-cols-3">
+                {hiddenPartners.map((partner) => (
+                  <div
+                    key={partner.id}
+                    className="flex min-h-[128px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8"
+                  >
+                    <span className="font-mono text-xs text-[#737373]">
+                      {partner.role}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

@@ -1,17 +1,50 @@
 "use client";
 
-import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildWhatsAppUrl, navItems, siteConfig } from "@/config/site";
 import { MatraLogo } from "@/components/brand/MatraLogo";
 import { useDemoModal } from "@/components/modal/DemoModalProvider";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 
+function menuId(label: string) {
+  return `nav-menu-${label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")}`;
+}
+
 export function Navbar() {
   const { openDemoModal } = useDemoModal();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const whatsappUrl = buildWhatsAppUrl(siteConfig.defaultWhatsAppMessage);
+
+  useEffect(() => {
+    if (!openMenu) {
+      return;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenMenu(null);
+      }
+    };
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (!target?.closest("[data-nav-menu]")) {
+        setOpenMenu(null);
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    };
+  }, [openMenu]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#EAEAEA] bg-white/90 backdrop-blur-md">
@@ -28,15 +61,80 @@ export function Navbar() {
           aria-label="Navigasi utama"
           className="hidden items-center gap-7 md:flex"
         >
-          {siteConfig.navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-[#525252] transition-colors hover:text-[#0A0A0A]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navItems.map((item) =>
+            "items" in item ? (
+              <div
+                key={item.label}
+                data-nav-menu
+                className="relative"
+                onMouseEnter={() => setOpenMenu(item.label)}
+                onMouseLeave={() =>
+                  setOpenMenu((prev) => (prev === item.label ? null : prev))
+                }
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                    setOpenMenu((prev) => (prev === item.label ? null : prev));
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === item.label}
+                  aria-controls={menuId(item.label)}
+                  onClick={() => setOpenMenu(item.label)}
+                  className="inline-flex items-center gap-1 rounded-sm text-sm text-[#525252] transition-colors hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+                >
+                  {item.label}
+                  <ChevronDown
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      openMenu === item.label ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {openMenu === item.label && (
+                    <motion.div
+                      id={menuId(item.label)}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+                      className="absolute left-1/2 top-full z-50 w-[340px] -translate-x-1/2 pt-3"
+                    >
+                      <div className="rounded-xl border border-[#EAEAEA] bg-white p-2 shadow-[0_18px_40px_-28px_rgba(10,10,10,0.35)]">
+                        {item.items.map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="block rounded-lg px-3 py-3 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                          >
+                            <span className="block text-sm font-medium text-[#0A0A0A]">
+                              {link.label}
+                            </span>
+                            <span className="mt-0.5 block text-[13px] leading-snug text-[#737373]">
+                              {link.description}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm text-[#525252] transition-colors hover:text-[#0A0A0A]"
+              >
+                {item.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
@@ -83,16 +181,40 @@ export function Navbar() {
           >
             <div className="px-4 py-4">
               <nav aria-label="Navigasi mobile" className="flex flex-col gap-1">
-                {siteConfig.navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-md px-3 py-2 text-sm text-[#525252] transition-colors hover:bg-[#FAFAFA] hover:text-[#0A0A0A]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navItems.map((item) =>
+                  "items" in item ? (
+                    <div key={item.label}>
+                      <p className="px-3 pb-1 pt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#737373]">
+                        {item.label}
+                      </p>
+                      {item.items.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="rounded-md px-3 py-2 transition-colors hover:bg-[#FAFAFA]"
+                        >
+                          <span className="block text-sm text-[#0A0A0A]">
+                            {link.label}
+                          </span>
+                          <span className="block text-xs text-[#737373]">
+                            {link.description}
+                          </span>
+                        </a>
+                      ))}
+                      <div className="my-2 h-px bg-[#EAEAEA]" />
+                    </div>
+                  ) : (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-md px-3 py-2 text-sm text-[#525252] transition-colors hover:bg-[#FAFAFA] hover:text-[#0A0A0A]"
+                    >
+                      {item.label}
+                    </a>
+                  )
+                )}
               </nav>
               <div className="mt-4 flex flex-col gap-2 border-t border-[#EAEAEA] pt-4">
                 <a
