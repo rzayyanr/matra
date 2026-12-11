@@ -20,6 +20,7 @@ function menuId(label: string) {
 export function Navbar() {
   const { openDemoModal } = useDemoModal();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState<string | null>(null);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const whatsappUrl = buildWhatsAppUrl(siteConfig.defaultWhatsAppMessage);
 
@@ -167,7 +168,10 @@ export function Navbar() {
 
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => {
+            setMobileOpen((prev) => !prev);
+            setMobileMenu(null);
+          }}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
           className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#EAEAEA] text-[#0A0A0A] md:hidden"
@@ -194,25 +198,59 @@ export function Navbar() {
                 {navItems.map((item) =>
                   "items" in item ? (
                     <div key={item.label}>
-                      <p className="px-3 pb-1 pt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#737373]">
+                      <button
+                        type="button"
+                        aria-expanded={mobileMenu === item.label}
+                        aria-controls={`mobile-${menuId(item.label)}`}
+                        onClick={() =>
+                          setMobileMenu((prev) =>
+                            prev === item.label ? null : item.label
+                          )
+                        }
+                        className="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm text-[#525252] transition-colors hover:bg-[#FAFAFA] hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+                      >
                         {item.label}
-                      </p>
-                      {item.items.map((link) => (
-                        <Link
-                          key={link.label}
-                          href={link.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="rounded-md px-3 py-2 transition-colors hover:bg-[#FAFAFA]"
-                        >
-                          <span className="block text-sm text-[#0A0A0A]">
-                            {link.label}
-                          </span>
-                          <span className="block text-xs text-[#737373]">
-                            {link.description}
-                          </span>
-                        </Link>
-                      ))}
-                      <div className="my-2 h-px bg-[#EAEAEA]" />
+                        <ChevronDown
+                          aria-hidden="true"
+                          strokeWidth={1.75}
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            mobileMenu === item.label ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {mobileMenu === item.label && (
+                          <motion.div
+                            id={`mobile-${menuId(item.label)}`}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                            className="overflow-hidden"
+                          >
+                            <div className="flex flex-col gap-1 pb-1 pl-3">
+                              {item.items.map((link) => (
+                                <Link
+                                  key={link.label}
+                                  href={link.href}
+                                  onClick={() => {
+                                    setMobileOpen(false);
+                                    setMobileMenu(null);
+                                  }}
+                                  className="rounded-md px-3 py-2 transition-colors hover:bg-[#FAFAFA]"
+                                >
+                                  <span className="block text-sm text-[#0A0A0A]">
+                                    {link.label}
+                                  </span>
+                                  <span className="block text-xs text-[#737373]">
+                                    {link.description}
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   ) : (
                     <Link
