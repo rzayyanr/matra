@@ -3,6 +3,10 @@
 import React, { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { SignalMode } from "@/data/landing";
+import {
+  MATRA_MARK_PATH,
+  MATRA_MARK_VIEWBOX,
+} from "@/components/brand/matraMark";
 
 interface SignalsCanvasProps {
   mode: SignalMode;
@@ -29,49 +33,34 @@ interface OrbitalNode {
   size: number;
 }
 
+const CORE_HALF = 15;
+// Lebar mark 75% dari tile, proporsi yang sama dengan favicon (24 di tile 32).
+const CORE_MARK_SCALE = (CORE_HALF * 2 * 0.75) / MATRA_MARK_VIEWBOX.width;
+
+// Path2D hanya ada di browser, jadi dibuat saat frame pertama digambar.
+let matraMarkPath: Path2D | null = null;
+
 function drawMatraCore(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number
 ) {
-  const half = 15;
+  matraMarkPath ??= new Path2D(MATRA_MARK_PATH);
+
   ctx.save();
   ctx.translate(cx, cy);
 
   // Crisp rounded square #0A0A0A
   ctx.beginPath();
-  ctx.roundRect(-half, -half, half * 2, half * 2, 7);
+  ctx.roundRect(-CORE_HALF, -CORE_HALF, CORE_HALF * 2, CORE_HALF * 2, 7);
   ctx.fillStyle = "#0A0A0A";
   ctx.fill();
 
-  // Mini white 3-pillar geometric M mark
+  // White Matra mark, centered in the tile
+  ctx.scale(CORE_MARK_SCALE, CORE_MARK_SCALE);
+  ctx.translate(-MATRA_MARK_VIEWBOX.width / 2, -MATRA_MARK_VIEWBOX.height / 2);
   ctx.fillStyle = "#FFFFFF";
-  ctx.beginPath();
-  ctx.moveTo(-8, 7.5);
-  ctx.lineTo(-8, -7);
-  ctx.lineTo(-2.8, -1.8);
-  ctx.lineTo(-2.8, 7.5);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
-  ctx.beginPath();
-  ctx.moveTo(-2.8, -1.8);
-  ctx.lineTo(0, -4.8);
-  ctx.lineTo(2.8, -1.8);
-  ctx.lineTo(2.8, 7.5);
-  ctx.lineTo(-2.8, 7.5);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.beginPath();
-  ctx.moveTo(2.8, 7.5);
-  ctx.lineTo(2.8, -1.8);
-  ctx.lineTo(8, -7);
-  ctx.lineTo(8, 7.5);
-  ctx.closePath();
-  ctx.fill();
+  ctx.fill(matraMarkPath);
 
   ctx.restore();
 }

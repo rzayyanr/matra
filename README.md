@@ -59,7 +59,7 @@ src/
   data/
     landing.ts         Semua copy dan data demo (hero, preview, layanan, partner, FAQ, dst.)
   components/
-    brand/             MatraLogo
+    brand/             MatraLogo, matraMark.ts (geometri mark, satu sumber untuk SVG & canvas)
     layout/            Navbar, Footer
     modal/             DemoModalProvider (useDemoModal), DemoModal
     motion/            MotionProvider, Reveal, Stagger, konstanta easing

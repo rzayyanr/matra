@@ -1,7 +1,7 @@
 # Matra Landing Page | Design Specification
 
 Date: 2026-12-09
-Last updated: 2026-12-11 (synced with `main` at `e487510`)
+Last updated: 2026-12-11 (synced with `main` at `915280e`, PR #6 and #7)
 Status: Approved
 
 ## 1. Brand & Positioning
@@ -26,7 +26,10 @@ Status: Approved
   - Monochrome-only decoration is allowed: grayscale aurora ribbons and a 48px architectural grid in the hero, falling hairline beams in the closing CTA, and white edge fade masks (`mask-fade-x`, `mask-fade-y`).
   - Semantic color appears **only** inside the Workspace Preview (soft status pills, stage dots, emerald "online" dot) and for form error text (`#9F2F2D`) in the Demo modal.
 - **Typography:** `Geist` (`--font-geist-sans`, `-0.035em` hero headline tracking, `-0.03em` section headings) and `Geist_Mono` (`--font-geist-mono`, `tabular-nums` for KPIs/Rupiah, step numbers `01`-`03`, SKU/invoice codes, eyebrows).
-- **Brand Mark:** Minimal 3-plane geometric architectural "M" SVG mark (`MatraLogo`, optional `showWordmark`), paired with the `Matra` wordmark (`-0.03em` tracking). The same mark is redrawn on canvas as the core node of `SignalsCanvas`.
+- **Brand Mark:** Single-path organic "M" mark (viewBox `104 × 65.395`). Its geometry lives in `src/components/brand/matraMark.ts` (`MATRA_MARK_PATH`, `MATRA_MARK_VIEWBOX`) and is the source for every component that renders the mark:
+  - `MatraLogo` renders it as inline SVG with `fill="currentColor"`. `size` sets the height and the width follows the native ratio (`size={24}` renders 38.16 × 24). Optional `showWordmark` adds the `Matra` wordmark (`-0.03em` tracking).
+  - `SignalsCanvas` draws it in white via `Path2D`, centered on a `#0A0A0A` rounded 30px tile at 75% of the tile width, as the core node of the Arsitektur animation.
+  - The favicon (`src/app/icon.svg`) is a static file, so it embeds its own copy of the path: white mark on a `#0A0A0A` 32px tile (`rx=7`) at the same 75% width. Update it together with `matraMark.ts` when the mark changes.
 
 ## 3. Motion System
 - **Library:** `motion` (`motion/react`). `MotionProvider` wraps the app with `MotionConfig reducedMotion="user"`.
@@ -52,7 +55,7 @@ All routes render `Navbar` + `Footer`. Standalone pages use an `h1` for their ti
    - Center menu from `navItems` (`src/config/navigation.ts`): `Platform` (`/#platform`), `Arsitektur` (`/#arsitektur`), `Layanan Custom` (`/#layanan`), `Why Us?` dropdown, `FAQ` (`/#faq`).
    - `Why Us?` dropdown: `Tentang Matra` (`/tentang`), `Prinsip Kerja` (`/prinsip-kerja`), `Partner Kami` (`/partner`), each with a one-line description. All open in the same tab. Opens on hover or click; closes on Escape, outside pointer, or focus leaving.
    - Right: `WhatsApp` link + `Jadwalkan Demo` button.
-   - Mobile (`< md`): drawer menu; dropdown groups render as a labeled list followed by the two CTAs.
+   - Mobile (`< md`): drawer menu followed by the two CTAs. `Why Us?` is a collapsible dropdown (chevron, `aria-expanded` / `aria-controls`, animated height) that mirrors the desktop items with descriptions. Toggling the drawer or choosing a link closes the submenu.
 2. **Hero (`HeroSection.tsx`)**
    - Band 1: full-viewport banner (`100svh` minus navbar height) with `HeroAuroraBackground` (18 grayscale ribbons) and the architectural grid. Centered headline, subheadline, dual CTA (`Jadwalkan Demo`, `Konsultasi via WhatsApp`).
    - Band 2 (`#preview`): `WorkspacePreview` inside the editorial rail, with a small scroll-linked parallax.
@@ -107,5 +110,5 @@ The engineering principles panel is no longer on the landing page; it moved to `
 - `npm run lint` passes with zero errors/warnings.
 - `npm run build` succeeds cleanly, including static generation of every `/partner/[slug]`.
 - Live browser audit at desktop (`1440×900`) and mobile (`375×812`): zero horizontal overflow, zero console/network errors.
-- Interactive checks: Workspace tabs, autoplay toggle and warehouse filters; Platform Bento rule stepper; Arsitektur tabs + canvas; FAQ accordion; closing CTA agenda; Navbar dropdown (hover, click, Escape, outside click) and mobile drawer; partner grid `N+` dialog and logo hover; partner detail pages and 404 for unknown slugs; Demo modal validation, `defaultNeed` pre-fill, and WhatsApp URL generation.
+- Interactive checks: Workspace tabs, autoplay toggle and warehouse filters; Platform Bento rule stepper; Arsitektur tabs + canvas (new mark centered in the core tile); FAQ accordion; closing CTA agenda; Navbar dropdown (hover, click, Escape, outside click); mobile drawer and its `Why Us?` dropdown (opens, closes, resets when the drawer toggles); partner grid `N+` dialog and logo hover; partner detail pages and 404 for unknown slugs; Demo modal validation, `defaultNeed` pre-fill, and WhatsApp URL generation.
 - Reduced motion (`prefers-reduced-motion: reduce`): marquee, beams and ribbons stop; Workspace Preview, Arsitektur and agenda timers stop; `SignalsCanvas` draws one static frame; content stays fully readable.
