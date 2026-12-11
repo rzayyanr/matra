@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AboutSection } from "@/components/sections/AboutSection";
 
 export const metadata: Metadata = {
-  title: "Tentang Matra — Visi Kami",
+  title: "Tentang Matra | Visi Kami",
   description:
     "Siapa Matra dan visi yang menjadi dasar setiap sistem ERP, CRM, dan software custom yang kami bangun.",
 };

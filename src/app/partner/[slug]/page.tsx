@@ -21,13 +21,13 @@ export async function generateMetadata({
   const partner = partnersData.partners.find((item) => item.slug === slug);
 
   if (!partner) {
-    return { title: "Partner tidak ditemukan — Matra" };
+    return { title: "Partner tidak ditemukan | Matra" };
   }
 
   const title = partner.name || partner.role;
 
   return {
-    title: `${title} — Partner Matra`,
+    title: `${title} | Partner Matra`,
     description:
       partner.about ||
       `${title} membangun bersama Matra. Profil dan lingkup kerja sama mitra.`,

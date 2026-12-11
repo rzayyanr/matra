@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 
 export const metadata: Metadata = {
-  title: "Partner Kami — Matra",
+  title: "Partner Kami | Matra",
   description:
     "Bisnis, institusi pendidikan, dan komunitas yang membangun bersama Matra.",
 };

@@ -404,7 +404,7 @@ export const faqData = {
       id: "start-small",
       question: "Apakah harus langsung mengambil semua modul ERP dan CRM sekaligus?",
       answer:
-        "Tidak. Anda bisa mulai dari satu kebutuhan paling mendesak — misalnya pengelolaan stok dan invoice, atau CRM tim sales terlebih dahulu — lalu mengaktifkan modul lain secara bertahap tanpa mengganti sistem.",
+        "Tidak. Anda bisa mulai dari satu kebutuhan paling mendesak, misalnya pengelolaan stok dan invoice atau CRM tim sales terlebih dahulu, lalu mengaktifkan modul lain secara bertahap tanpa mengganti sistem.",
     },
     {
       id: "timeline",

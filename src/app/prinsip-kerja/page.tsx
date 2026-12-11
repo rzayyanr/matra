@@ -6,7 +6,7 @@ import { EngineeringPrinciplesPanel } from "@/components/sections/EngineeringPri
 import { principlesData } from "@/data/landing";
 
 export const metadata: Metadata = {
-  title: "Prinsip Kerja — Matra",
+  title: "Prinsip Kerja | Matra",
   description:
     "Tiga prinsip engineering Matra: arsitektur yang siap bertumbuh, antarmuka yang cepat dipelajari tim, dan akses langsung ke engineer.",
 };

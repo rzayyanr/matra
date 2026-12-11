@@ -228,7 +228,7 @@ export function PlatformBento() {
             </div>
           </motion.div>
 
-          {/* Card 2: CRM & Manajemen Klien — Attio-style Vertical Signal Roller */}
+          {/* Card 2: CRM & Manajemen Klien - Attio-style Vertical Signal Roller */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -260,7 +260,7 @@ export function PlatformBento() {
             </div>
           </motion.div>
 
-          {/* Card 3: Automasi & Approval — Looping Rule Execution */}
+          {/* Card 3: Automasi & Approval - Looping Rule Execution */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}

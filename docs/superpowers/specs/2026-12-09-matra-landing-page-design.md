@@ -1,4 +1,4 @@
-# Matra Landing Page — Design Specification
+# Matra Landing Page | Design Specification
 
 Date: 2026-12-09
 Status: Approved
@@ -6,11 +6,11 @@ Status: Approved
 ## 1. Brand & Positioning
 - **Name:** Matra
 - **Stage & Identity:** Early-stage Indonesian digital transformation startup & software studio founded by two engineers.
-- **Positioning:** Hybrid — ready-to-use core ERP & CRM platform paired with custom software engineering and landing page / website development.
+- **Positioning:** Hybrid: ready-to-use core ERP & CRM platform paired with custom software engineering and landing page / website development.
 - **Language & Voice:** Modern, professional Bahasa Indonesia. Direct, concrete, active voice. Uses familiar operational terms (ERP, CRM, Workflow) without buzzwords, emojis, or fabricated social proof (no fake client logos or inflated metrics).
 - **Primary Conversion:** "Jadwalkan Demo" modal (collects contact + scope chips and formats a pre-filled WhatsApp summary link) alongside direct WhatsApp consultation links.
 
-## 2. Visual System (Pure Monochrome on White — Attio × Mobbin)
+## 2. Visual System (Pure Monochrome on White - Attio × Mobbin)
 - **Canvas:** `#FFFFFF` (dominant pure white, no dark-mode auto-override)
 - **Secondary Surfaces:** `#FAFAFA`, `#F5F5F5`
 - **Hairline Borders & Editorial Rails:** `#EAEAEA` (default), `#D4D4D4` (hover/emphasis)
