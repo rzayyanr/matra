@@ -8,7 +8,7 @@ Status: Approved
 - **Name:** Matra
 - **Stage & Identity:** Early-stage Indonesian digital transformation startup & software studio founded by two engineers, based in Jakarta.
 - **Positioning:** Hybrid: ready-to-use core ERP & CRM platform paired with custom software engineering and landing page / website development.
-- **Language & Voice:** Modern, professional Bahasa Indonesia. Direct, concrete, active voice. Uses familiar operational terms (ERP, CRM, Workflow) without buzzwords, emojis, or fabricated social proof (no fake client logos or inflated metrics). Demo data inside previews is labeled as simulation ("Contoh data simulasi Matra").
+- **Language & Voice:** Modern, professional Bahasa Indonesia. Direct, concrete, active voice. Uses familiar operational terms (ERP, CRM, Workflow) without buzzwords, emojis, or fabricated social proof (no fake client logos or inflated metrics). Demo data inside the story video is labeled as simulation ("Contoh data simulasi").
 - **Copy rule:** The em-dash character is never used in UI copy, metadata, code comments, or docs. Use commas, colons, pipes (`|`), or hyphens instead.
 - **Primary Conversion:** "Jadwalkan Demo" modal (collects contact + scope chips and formats a pre-filled WhatsApp summary link) alongside direct WhatsApp consultation links.
 
@@ -22,9 +22,9 @@ Status: Approved
 - **Muted / Meta Text:** `#737373`
 - **Editorial Rail Layout:** Every section uses one shared container: `max-w-[1760px]`, `lg:w-[94%]`, with vertical hairline rails (`lg:border-x #EAEAEA`) and horizontal `border-b` dividers between sections.
 - **Color Policy:**
-  - No colored gradients, neon glows, or Tailwind `shadow-lg`/`shadow-xl`. Only soft custom shadows at <=6% black opacity on floating surfaces (workspace frame, nav dropdown, closing CTA agenda card).
+  - No colored gradients, neon glows, or Tailwind `shadow-lg`/`shadow-xl`. Only soft custom shadows at <=6% black opacity on floating surfaces (nav dropdown, closing CTA agenda card).
   - Monochrome-only decoration is allowed: grayscale aurora ribbons and a 48px architectural grid in the hero, falling hairline beams in the closing CTA, and white edge fade masks (`mask-fade-x`, `mask-fade-y`).
-  - Semantic color appears **only** inside the Workspace Preview (soft status pills, stage dots, emerald "online" dot) and for form error text (`#9F2F2D`) in the Demo modal.
+  - Semantic color appears **only** inside the rendered story video (soft status pills, emerald "Tersinkron" dot) and for form error text (`#9F2F2D`) in the Demo modal.
 - **Typography:** `Geist` (`--font-geist-sans`, `-0.035em` hero headline tracking, `-0.03em` section headings) and `Geist_Mono` (`--font-geist-mono`, `tabular-nums` for KPIs/Rupiah, step numbers `01`-`03`, SKU/invoice codes, eyebrows).
 - **Brand Mark:** Single-path organic "M" mark (viewBox `104 × 65.395`). Its geometry lives in `src/components/brand/matraMark.ts` (`MATRA_MARK_PATH`, `MATRA_MARK_VIEWBOX`) and is the source for every component that renders the mark:
   - `MatraLogo` renders it as inline SVG with `fill="currentColor"`. `size` sets the height and the width follows the native ratio (`size={24}` renders 38.16 × 24). Optional `showWordmark` adds the `Matra` wordmark (`-0.03em` tracking).
@@ -33,9 +33,9 @@ Status: Approved
 
 ## 3. Motion System
 - **Library:** `motion` (`motion/react`). `MotionProvider` wraps the app with `MotionConfig reducedMotion="user"`.
-- **Primitives (`MotionPrimitives.tsx`):** `EASE_OUT_EXPO`, `SPRING_SNAPPY`, `VIEWPORT_ONCE`, `Reveal` (fade + rise on first view), `StaggerContainer` / `StaggerItem`.
+- **Primitives (`MotionPrimitives.tsx`):** `EASE_OUT_EXPO`, `VIEWPORT_ONCE`, `Reveal` (fade + rise on first view), `StaggerContainer` / `StaggerItem`.
 - **CSS keyframes (`globals.css`):** marquee, signal roller, dash flow, falling beams, hero ribbons. All are disabled under `prefers-reduced-motion: reduce`. Marquee and signal roller pause on hover.
-- **Auto-advance pattern:** Workspace Preview, Arsitektur tabs, and the closing CTA agenda cycle on a timer, show a linear progress bar under the active item, and pause on hover and under reduced motion. Manual selection stops autoplay where noted below. The Platform Bento schematics cycle continuously (no hover pause).
+- **Auto-advance pattern:** Arsitektur tabs and the closing CTA agenda cycle on a timer, show a linear progress bar under the active item, and pause on hover and under reduced motion. Manual selection stops autoplay where noted below. The Platform Bento schematics cycle continuously (no hover pause).
 
 ## 4. Routes
 
@@ -57,14 +57,7 @@ All routes render `Navbar` + `Footer`. Standalone pages use an `h1` for their ti
    - Right: `WhatsApp` link + `Jadwalkan Demo` button.
    - Mobile (`< md`): drawer menu followed by the two CTAs. `Why Us?` is a collapsible dropdown (chevron, `aria-expanded` / `aria-controls`, animated height) that mirrors the desktop items with descriptions. Toggling the drawer or choosing a link closes the submenu.
 2. **Hero (`HeroSection.tsx`)**: full-viewport banner (`100svh` minus navbar height) with `HeroAuroraBackground` (18 grayscale ribbons) and the architectural grid. Centered headline, subheadline, dual CTA (`Jadwalkan Demo`, `Konsultasi via WhatsApp`).
-   - **Story video (`HeroStorySection.tsx`, `#cerita`)**: Remotion-rendered loop (16:9 from `md`, 4:5 below) between the banner and the preview. Plays muted only while at least 25% visible, has a `Jeda` / `Putar` button, and does not autoplay under reduced motion. Details in `2026-12-11-hero-story-video-design.md`.
-   - **Preview band (`WorkspacePreviewSection.tsx`, `#preview`)**: `WorkspacePreview` inside the editorial rail, with a small scroll-linked parallax.
-3. **Interactive Workspace Preview (`WorkspacePreview.tsx`)**
-   - Faux app window: window chrome, URL label `app.matra.id / workspace`, tenant `PT Sinar Niaga`, `Auto` / `Jeda` autoplay toggle.
-   - Three modules auto-cycle every 6.5 s. Manual tab or sidebar selection stops autoplay. A desktop sidebar (`lg+`) mirrors the tabs.
-     - `ErpView.tsx`: Inventory KPIs, warehouse filter pills (`Semua Gudang`, `Jakarta Barat`, `Surabaya`, `Bandung`), filtered SKU table.
-     - `CrmView.tsx`: Pipeline KPIs + 4-column B2B deals Kanban (`Prospek`, `Proposal`, `Negosiasi`, `Closing`).
-     - `FinanceView.tsx`: Cashflow KPIs, 6-month monochrome income/expense bar chart, recent invoices table.
+3. **Story video (`HeroStorySection.tsx`, `#cerita`)**: Remotion-rendered loop (16:9 from `md`, 4:5 below) right below the banner. It replaces the former interactive Workspace Preview, which repeated the same app-window story. Plays muted only while at least 25% visible, has a `Jeda` / `Putar` button, and does not autoplay under reduced motion. Details in `2026-12-11-hero-story-video-design.md`.
 4. **Module Marquee (`ModuleMarquee.tsx`)**: Infinite horizontal strip of `marqueeModules` capability chips with edge fade masks.
 5. **Platform Bento (`PlatformBento.tsx`, `#platform`)**: 12-column grid of 4 hairline cards (spans 7/5, then 5/7), each with a live micro-schematic:
    - `ERP Terintegrasi`: 3-node flow (Purchase Order > Penerimaan Stok > Faktur & Jurnal) cycling every 2.4 s.
@@ -89,7 +82,7 @@ The engineering principles panel is no longer on the landing page; it lives on `
 - **`/tentang` (`AboutSection.tsx`, copy in `aboutData`)**: Three sections, then `ClosingCta`.
   - **Visi (`#tentang`):** eyebrow `Visi Kami`, `h1` vision statement ("Setiap bisnis yang sedang bertumbuh layak punya sistem yang rapi, bukan hanya perusahaan besar."), supporting paragraph, and a 3-item fact row (`dl`: location from `siteConfig.location`, what we build, how to start).
   - **Pendekatan (`#pendekatan`):** `h2` "Sistem yang menyesuaikan cara bisnis bekerja, bukan sebaliknya." Two hairline-split pillars (Platform ERP & CRM, Pengembangan custom) with chips and links to `/#platform` and `/#layanan`, then `Cara kami bekerja`: 4 numbered steps (Pemetaan alur, Mulai dari yang paling mendesak, Migrasi & go-live, Pendampingan) whose facts come from the FAQ and service copy.
-  - **Hasil (`#hasil`):** split layout. Left: `h2` "Bisnis yang tumbuh tanpa kehilangan kendali atas operasionalnya.", paragraph, and links to `/#preview`, `/prinsip-kerja`, `/partner`. Right: a window-framed panel (workspace chrome + URL label) listing Stok, Penjualan, Arus kas with the same icons as the Workspace Preview tabs. No metrics are shown, so demo numbers never read as real results.
+  - **Hasil (`#hasil`):** split layout. Left: `h2` "Bisnis yang tumbuh tanpa kehilangan kendali atas operasionalnya.", paragraph, and links to `/#cerita` ("Lihat cara kerjanya"), `/prinsip-kerja`, `/partner`. Right: a window-framed panel (workspace chrome + URL label) listing Stok, Penjualan, Arus kas with module icons. No metrics are shown, so demo numbers never read as real results.
   - Heading order: `h1` > `h2` > `h3` > `h4`.
 - **`/prinsip-kerja`**: `h1` `Cara kami membangun dan merawat sistem.` + `EngineeringPrinciplesPanel` (3 principles, icons `Blocks`, `LayoutGrid`, `Terminal`).
 - **`/partner` (`PartnersSection.tsx`)**:
@@ -103,7 +96,7 @@ The engineering principles panel is no longer on the landing page; it lives on `
   - WhatsApp number comes from `NEXT_PUBLIC_WHATSAPP_NUMBER` (documented in `.env.example`). Non-digits are stripped; fewer than 9 digits falls back to `62811878525`. `whatsappDisplay` groups `62` numbers with a 9 to 11 digit local part (the fallback renders as `+62 811-878-525`); other prefixes render as `+<digits>`.
   - The value is inlined at build time: changing it requires a rebuild/redeploy.
 - **`src/config/navigation.ts`**: `navItems: NavItem[]`, a union of direct links (`NavLinkItem`) and dropdown groups (`NavGroupItem`). Array order is menu order. Used by Navbar and Footer.
-- **`src/data/landing.ts`**: Centralized copy and demo datasets: `heroData`, `workspaceTabs`, `erpPreviewData`, `crmPreviewData`, `financePreviewData`, `platformSectionData`, `customServicesData`, `principlesData`, `aboutData`, `partnersData`, `faqData`, `closingCtaData`, `marqueeModules`, `crmSignalFeed`, `signalsArchitectureData`.
+- **`src/data/landing.ts`**: Centralized copy and demo datasets: `heroData`, `heroStoryData`, `platformSectionData`, `customServicesData`, `principlesData`, `aboutData`, `partnersData`, `faqData`, `closingCtaData`, `marqueeModules`, `crmSignalFeed`, `signalsArchitectureData`.
 - **Partners (`partnersData.partners: PartnerItem[]`)**: Required `id`, `slug`, `name`, `role`, `about`, `built`; optional `logo` (`emblemSrc`, `wordmarkSrc`), `location`, `website`, `deliverables`. Logo assets live in `public/partners/<slug>/` as transparent PNGs; only their alpha channel is used (mask).
 
 ## 9. Open Content Gaps
@@ -113,5 +106,5 @@ The engineering principles panel is no longer on the landing page; it lives on `
 - `npm run lint` passes with zero errors/warnings.
 - `npm run build` succeeds cleanly, including static generation of every `/partner/[slug]`.
 - Live browser audit at desktop (`1440×900`) and mobile (`375×812`): zero horizontal overflow, zero console/network errors.
-- Interactive checks: Workspace tabs, autoplay toggle and warehouse filters; Platform Bento rule stepper; Arsitektur tabs + canvas (new mark centered in the core tile); FAQ accordion; closing CTA agenda; Navbar dropdown (hover, click, Escape, outside click); mobile drawer and its `Why Us?` dropdown (opens, closes, resets when the drawer toggles); partner grid `N+` dialog and logo hover; partner detail pages and 404 for unknown slugs; Demo modal validation, `defaultNeed` pre-fill, and WhatsApp URL generation.
-- Reduced motion (`prefers-reduced-motion: reduce`): marquee, beams and ribbons stop; Workspace Preview, Arsitektur and agenda timers stop; the story video shows its poster until `Putar` is pressed; `SignalsCanvas` draws one static frame; content stays fully readable.
+- Interactive checks: story video play/pause and off-screen pause; Platform Bento rule stepper; Arsitektur tabs + canvas (new mark centered in the core tile); FAQ accordion; closing CTA agenda; Navbar dropdown (hover, click, Escape, outside click); mobile drawer and its `Why Us?` dropdown (opens, closes, resets when the drawer toggles); partner grid `N+` dialog and logo hover; partner detail pages and 404 for unknown slugs; Demo modal validation, `defaultNeed` pre-fill, and WhatsApp URL generation.
+- Reduced motion (`prefers-reduced-motion: reduce`): marquee, beams and ribbons stop; Arsitektur and agenda timers stop; the story video shows its poster until `Putar` is pressed; `SignalsCanvas` draws one static frame; content stays fully readable.
