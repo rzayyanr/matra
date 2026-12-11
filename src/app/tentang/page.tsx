@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 
 export const metadata: Metadata = {
   title: "Tentang Matra | Visi Kami",
   description:
-    "Siapa Matra dan visi yang menjadi dasar setiap sistem ERP, CRM, dan software custom yang kami bangun.",
+    "Visi, pendekatan, dan cara kerja Matra dalam membangun platform ERP, CRM, dan sistem custom untuk bisnis yang sedang bertumbuh di Indonesia.",
 };
 
 export default function TentangPage() {
@@ -15,6 +16,7 @@ export default function TentangPage() {
       <Navbar />
       <main className="pt-10">
         <AboutSection />
+        <ClosingCta />
       </main>
       <Footer />
     </div>

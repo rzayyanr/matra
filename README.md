@@ -43,7 +43,7 @@ Nilai ini di-inline ke bundle saat build, sehingga perubahan butuh build/deploy 
 | Route | Isi |
 |---|---|
 | `/` | Landing: Hero + Workspace Preview interaktif (ERP, CRM, Keuangan), Module Marquee, Platform (`#platform`), Arsitektur Data (`#arsitektur`), Layanan Custom (`#layanan`), FAQ (`#faq`), Closing CTA |
-| `/tentang` | Tentang Matra / Visi Kami |
+| `/tentang` | Visi, pendekatan & cara kerja, hasil untuk bisnis, lalu CTA demo |
 | `/prinsip-kerja` | Tiga prinsip engineering |
 | `/partner` | Grid klien & partner |
 | `/partner/[slug]` | Detail partner, di-generate statis dari data |

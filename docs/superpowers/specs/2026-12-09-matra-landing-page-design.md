@@ -42,7 +42,7 @@ Status: Approved
 | Route | File | Content |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Landing page (Section 5) |
-| `/tentang` | `src/app/tentang/page.tsx` | `AboutSection` |
+| `/tentang` | `src/app/tentang/page.tsx` | `AboutSection` (visi, pendekatan, hasil) + `ClosingCta` |
 | `/prinsip-kerja` | `src/app/prinsip-kerja/page.tsx` | Engineering principles page |
 | `/partner` | `src/app/partner/page.tsx` | `PartnersSection` grid |
 | `/partner/[slug]` | `src/app/partner/[slug]/page.tsx` | Partner detail, statically generated |
@@ -77,7 +77,7 @@ All routes render `Navbar` + `Footer`. Standalone pages use an `h1` for their ti
 9. **Closing CTA (`ClosingCta.tsx`)**: Framed `#FAFAFA` panel with a vertical hairline grid and falling beams. Left: copy, dual CTA, three assurances (`Sesi 30 menit`, `Gratis tanpa komitmen`, `Langsung dengan engineer`). Right: `Alur Sesi Demo` agenda card (3 steps, cycling every 3.2 s; click stops autoplay) and weekly slot chips that open the Demo modal.
 10. **Footer (`Footer.tsx`)**: Brand blurb + location; `Solusi` links; `Navigasi` (direct `navItems` links only, dropdown groups excluded); `Kontak` (`siteConfig.email`, WhatsApp link, formatted `whatsappDisplay`).
 
-The engineering principles panel is no longer on the landing page; it moved to `/tentang` and `/prinsip-kerja`.
+The engineering principles panel is no longer on the landing page; it lives on `/prinsip-kerja`, and `/tentang` links to it.
 
 ## 6. Demo Modal (`DemoModalProvider.tsx`, `DemoModal.tsx`)
 - `useDemoModal().openDemoModal(defaultNeed?)` is available everywhere under the provider. Each open remounts the modal (incrementing `key`), so state always starts fresh.
@@ -86,7 +86,11 @@ The engineering principles panel is no longer on the landing page; it moved to `
 - On valid submit: confirmation summary + WhatsApp deep link built with `buildDemoWhatsAppMessage` and `buildWhatsAppUrl`. No data is sent to a server.
 
 ## 7. Secondary Pages
-- **`/tentang` (`AboutSection.tsx`)**: Eyebrow `Tentang Kami`, `h1` `Visi Kami`, followed by `EngineeringPrinciplesPanel` with `principlesData`.
+- **`/tentang` (`AboutSection.tsx`, copy in `aboutData`)**: Three sections, then `ClosingCta`.
+  - **Visi (`#tentang`):** eyebrow `Visi Kami`, `h1` vision statement ("Setiap bisnis yang sedang bertumbuh layak punya sistem yang rapi, bukan hanya perusahaan besar."), supporting paragraph, and a 3-item fact row (`dl`: location from `siteConfig.location`, what we build, how to start).
+  - **Pendekatan (`#pendekatan`):** `h2` "Sistem yang menyesuaikan cara bisnis bekerja, bukan sebaliknya." Two hairline-split pillars (Platform ERP & CRM, Pengembangan custom) with chips and links to `/#platform` and `/#layanan`, then `Cara kami bekerja`: 4 numbered steps (Pemetaan alur, Mulai dari yang paling mendesak, Migrasi & go-live, Pendampingan) whose facts come from the FAQ and service copy.
+  - **Hasil (`#hasil`):** split layout. Left: `h2` "Bisnis yang tumbuh tanpa kehilangan kendali atas operasionalnya.", paragraph, and links to `/#preview`, `/prinsip-kerja`, `/partner`. Right: a window-framed panel (workspace chrome + URL label) listing Stok, Penjualan, Arus kas with the same icons as the Workspace Preview tabs. No metrics are shown, so demo numbers never read as real results.
+  - Heading order: `h1` > `h2` > `h3` > `h4`.
 - **`/prinsip-kerja`**: `h1` `Cara kami membangun dan merawat sistem.` + `EngineeringPrinciplesPanel` (3 principles, icons `Blocks`, `LayoutGrid`, `Terminal`).
 - **`/partner` (`PartnersSection.tsx`)**:
   - 2-column (mobile) / 4-column grid showing the first `partnersData.visibleCount` (7) partners plus an `N+` tile that opens a dialog with the rest (Escape / backdrop click closes).
@@ -99,12 +103,11 @@ The engineering principles panel is no longer on the landing page; it moved to `
   - WhatsApp number comes from `NEXT_PUBLIC_WHATSAPP_NUMBER` (documented in `.env.example`). Non-digits are stripped; fewer than 9 digits falls back to `62811878525`. `whatsappDisplay` groups `62` numbers with a 9 to 11 digit local part (the fallback renders as `+62 811-878-525`); other prefixes render as `+<digits>`.
   - The value is inlined at build time: changing it requires a rebuild/redeploy.
 - **`src/config/navigation.ts`**: `navItems: NavItem[]`, a union of direct links (`NavLinkItem`) and dropdown groups (`NavGroupItem`). Array order is menu order. Used by Navbar and Footer.
-- **`src/data/landing.ts`**: Centralized copy and demo datasets: `heroData`, `workspaceTabs`, `erpPreviewData`, `crmPreviewData`, `financePreviewData`, `platformSectionData`, `customServicesData`, `principlesData`, `partnersData`, `faqData`, `closingCtaData`, `marqueeModules`, `crmSignalFeed`, `signalsArchitectureData`.
+- **`src/data/landing.ts`**: Centralized copy and demo datasets: `heroData`, `workspaceTabs`, `erpPreviewData`, `crmPreviewData`, `financePreviewData`, `platformSectionData`, `customServicesData`, `principlesData`, `aboutData`, `partnersData`, `faqData`, `closingCtaData`, `marqueeModules`, `crmSignalFeed`, `signalsArchitectureData`.
 - **Partners (`partnersData.partners: PartnerItem[]`)**: Required `id`, `slug`, `name`, `role`, `about`, `built`; optional `logo` (`emblemSrc`, `wordmarkSrc`), `location`, `website`, `deliverables`. Logo assets live in `public/partners/<slug>/` as transparent PNGs; only their alpha channel is used (mask).
 
 ## 9. Open Content Gaps
 - Only `mash-studio` is a real partner. Entries `mitra-2` to `mitra-12` are placeholders with empty `name`, `about`, and `built`, and their detail pages show fallback copy.
-- `/tentang` has a `Visi Kami` heading but no vision copy yet; it currently reuses the principles panel shown on `/prinsip-kerja`.
 
 ## 10. Verification Checklist
 - `npm run lint` passes with zero errors/warnings.

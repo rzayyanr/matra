@@ -1,4 +1,4 @@
-import type { NeedOption } from "@/config/site";
+import { siteConfig, type NeedOption } from "@/config/site";
 
 export type WorkspaceTabId = "erp" | "crm" | "finance";
 
@@ -371,6 +371,106 @@ export const principlesData = {
     },
   ],
 } as const;
+
+export type AboutOutcomeId = "stok" | "penjualan" | "arus-kas";
+
+export const aboutData = {
+  vision: {
+    eyebrow: "Visi Kami",
+    title:
+      "Setiap bisnis yang sedang bertumbuh layak punya sistem yang rapi, bukan hanya perusahaan besar.",
+    description:
+      "Kami ingin bisnis di Indonesia bisa meninggalkan spreadsheet yang terpecah dan bekerja dari satu sistem yang dipahami seluruh timnya, tanpa harus memulai dari nol.",
+    facts: [
+      { label: "Berbasis di", value: siteConfig.location },
+      {
+        label: "Yang kami bangun",
+        value: "Platform ERP & CRM, sistem custom, website bisnis",
+      },
+      { label: "Cara memulai", value: "Dari satu modul yang paling mendesak" },
+    ],
+  },
+  approach: {
+    eyebrow: "Pendekatan Kami",
+    title: "Sistem yang menyesuaikan cara bisnis bekerja, bukan sebaliknya.",
+    description:
+      "Alur kerja tim Anda kami petakan lebih dulu. Setelah itu sistem disusun dari modul siap pakai, dan bagian yang belum tersedia kami bangun khusus.",
+    pillars: [
+      {
+        title: "Platform ERP & CRM siap pakai",
+        detail:
+          "Inventori multi-gudang, CRM & pipeline B2B, serta keuangan dan laporan yang saling terhubung sejak hari pertama.",
+        items: ["Inventori & gudang", "CRM & penjualan", "Keuangan & laporan"],
+        link: { label: "Lihat platform", href: "/#platform" },
+      },
+      {
+        title: "Pengembangan custom",
+        detail:
+          "Sistem internal, integrasi ke payment gateway, kurir, dan software akuntansi, hingga website bisnis dan migrasi data dari spreadsheet.",
+        items: [
+          "Sistem & integrasi custom",
+          "Landing page & website bisnis",
+          "Migrasi & pendampingan data",
+        ],
+        link: { label: "Lihat layanan custom", href: "/#layanan" },
+      },
+    ],
+    stepsTitle: "Cara kami bekerja",
+    steps: [
+      {
+        title: "Pemetaan alur",
+        detail:
+          "Kami mempelajari alur gudang, penjualan, dan keuangan Anda, termasuk spreadsheet yang dipakai hari ini.",
+      },
+      {
+        title: "Mulai dari yang paling mendesak",
+        detail:
+          "Satu kebutuhan diaktifkan lebih dulu, misalnya stok dan invoice atau CRM tim sales. Modul lain menyusul tanpa mengganti sistem.",
+      },
+      {
+        title: "Migrasi & go-live",
+        detail:
+          "Master data dibersihkan dan diuji paralel sebelum go-live penuh. Modul inti umumnya siap dalam 1 hingga 3 minggu.",
+      },
+      {
+        title: "Pendampingan",
+        detail:
+          "Panduan berbahasa Indonesia dan sesi pelatihan per divisi sampai tim terbiasa.",
+      },
+    ],
+  },
+  outcome: {
+    eyebrow: "Hasil untuk Anda",
+    title: "Bisnis yang tumbuh tanpa kehilangan kendali atas operasionalnya.",
+    description:
+      "Kami ingin pemilik bisnis bisa melihat stok, penjualan, dan arus kas dalam satu layar, lalu mengambil keputusan dari data yang sama dengan timnya, bukan dari rekap yang datang terlambat.",
+    items: [
+      {
+        id: "stok",
+        title: "Stok",
+        detail:
+          "Posisi barang di setiap gudang, batas aman persediaan, dan barang yang perlu dipesan ulang.",
+      },
+      {
+        id: "penjualan",
+        title: "Penjualan",
+        detail:
+          "Pipeline prospek, riwayat penawaran, dan jadwal follow-up tim sales.",
+      },
+      {
+        id: "arus-kas",
+        title: "Arus kas",
+        detail:
+          "Faktur, status pembayaran, dan tagihan jatuh tempo yang terhubung dengan stok.",
+      },
+    ] as { id: AboutOutcomeId; title: string; detail: string }[],
+    links: [
+      { label: "Lihat contoh workspace", href: "/#preview" },
+      { label: "Prinsip kerja kami", href: "/prinsip-kerja" },
+      { label: "Partner kami", href: "/partner" },
+    ],
+  },
+};
 
 export interface PartnerLogoAsset {
   emblemSrc: string;
