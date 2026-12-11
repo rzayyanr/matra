@@ -5,6 +5,7 @@ interface PartnerLogoProps {
   wordmarkSrc: string;
   name: string;
   size?: "tile" | "detail";
+  colorClass?: string;
   className?: string;
 }
 
@@ -13,6 +14,7 @@ export function PartnerLogo({
   wordmarkSrc,
   name,
   size = "tile",
+  colorClass = "text-[#0A0A0A]",
   className = "",
 }: PartnerLogoProps) {
   const isDetail = size === "detail";
@@ -21,12 +23,12 @@ export function PartnerLogo({
     <div
       role="img"
       aria-label={name}
-      className={`inline-flex items-center ${isDetail ? "gap-3" : "gap-2.5"} ${className}`}
+      className={`inline-flex items-center gap-3 ${colorClass} ${className}`}
     >
       <span
         aria-hidden="true"
-        className={`block bg-[#0A0A0A] ${
-          isDetail ? "h-[32px] w-[37px]" : "h-[26px] w-[30px]"
+        className={`block bg-current transition-colors duration-300 ${
+          isDetail ? "h-[32px] w-[37px]" : "h-[30px] w-[35px]"
         }`}
         style={{
           WebkitMaskImage: `url('${emblemSrc}')`,
@@ -41,8 +43,8 @@ export function PartnerLogo({
       />
       <span
         aria-hidden="true"
-        className={`block bg-[#0A0A0A] ${
-          isDetail ? "h-[32px] w-[102px]" : "h-[26px] w-[82px]"
+        className={`block bg-current transition-colors duration-300 ${
+          isDetail ? "h-[32px] w-[102px]" : "h-[30px] w-[96px]"
         }`}
         style={{
           WebkitMaskImage: `url('${wordmarkSrc}')`,

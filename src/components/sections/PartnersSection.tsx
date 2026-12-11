@@ -3,10 +3,82 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { partnersData } from "@/data/landing";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
+import { PartnerItem, partnersData } from "@/data/landing";
 import { EASE_OUT_EXPO, Reveal } from "@/components/motion/MotionPrimitives";
 import { PartnerLogo } from "./PartnerLogo";
+
+function PartnerLogoTile({
+  partner,
+  minHeightClass,
+  onNavigate,
+}: {
+  partner: PartnerItem;
+  minHeightClass: string;
+  onNavigate?: () => void;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const rawOffsetX = useMotionValue(0);
+  const rawOffsetY = useMotionValue(0);
+  const magneticX = useSpring(rawOffsetX, {
+    stiffness: 260,
+    damping: 22,
+    mass: 0.5,
+  });
+  const magneticY = useSpring(rawOffsetY, {
+    stiffness: 260,
+    damping: 22,
+    mass: 0.5,
+  });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const normX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const normY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    rawOffsetX.set(Math.max(-5, Math.min(5, normX * 5)));
+    rawOffsetY.set(Math.max(-5, Math.min(5, normY * 5)));
+  };
+
+  const resetMagnetic = () => {
+    rawOffsetX.set(0);
+    rawOffsetY.set(0);
+  };
+
+  if (!partner.logo) {
+    return null;
+  }
+
+  return (
+    <Link
+      href={`/partner/${partner.slug}`}
+      onClick={onNavigate}
+      aria-label={`Buka halaman ${partner.name || partner.role}`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={resetMagnetic}
+      className={`group relative flex ${minHeightClass} items-center justify-center overflow-hidden border-b border-r border-[#EAEAEA] bg-white px-4 py-8 transition-colors duration-300 hover:bg-[#0A0A0A] focus-visible:bg-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]`}
+    >
+      <motion.div
+        style={shouldReduceMotion ? undefined : { x: magneticX, y: magneticY }}
+      >
+        <PartnerLogo
+          emblemSrc={partner.logo.emblemSrc}
+          wordmarkSrc={partner.logo.wordmarkSrc}
+          name={partner.name || partner.role}
+          size="tile"
+          colorClass="text-[#0A0A0A]/75 group-hover:text-white group-focus-visible:text-white"
+          className="transition-transform duration-300 group-hover:scale-[1.03] group-focus-visible:scale-[1.03]"
+        />
+      </motion.div>
+    </Link>
+  );
+}
 
 export function PartnersSection() {
   const [moreOpen, setMoreOpen] = useState(false);
@@ -51,35 +123,35 @@ export function PartnersSection() {
 
         <Reveal delay={0.1} className="mt-10">
           <div className="grid grid-cols-2 border-l border-t border-[#EAEAEA] md:grid-cols-4">
-            {visiblePartners.map((partner) => (
-              <Link
-                key={partner.id}
-                href={`/partner/${partner.slug}`}
-                aria-label={`Buka halaman ${partner.name || partner.role}`}
-                className="group flex min-h-[148px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
-              >
-                {partner.logo ? (
-                  <PartnerLogo
-                    emblemSrc={partner.logo.emblemSrc}
-                    wordmarkSrc={partner.logo.wordmarkSrc}
-                    name={partner.name}
-                    size="tile"
-                    className="opacity-85 transition-opacity duration-200 group-hover:opacity-100"
-                  />
-                ) : partner.name ? (
-                  <span className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                    {partner.name}
+            {visiblePartners.map((partner) =>
+              partner.logo ? (
+                <PartnerLogoTile
+                  key={partner.id}
+                  partner={partner}
+                  minHeightClass="min-h-[148px]"
+                />
+              ) : (
+                <Link
+                  key={partner.id}
+                  href={`/partner/${partner.slug}`}
+                  aria-label={`Buka halaman ${partner.name || partner.role}`}
+                  className="group flex min-h-[148px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                >
+                  {partner.name && (
+                    <span className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                      {partner.name}
+                    </span>
+                  )}
+                  <span className="font-mono text-[11px] text-[#737373]">
+                    {partner.role}
                   </span>
-                ) : null}
-                <span className="font-mono text-[11px] text-[#737373]">
-                  {partner.role}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  Lihat
-                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
-                </span>
-              </Link>
-            ))}
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    Lihat
+                    <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+                  </span>
+                </Link>
+              )
+            )}
 
             <button
               type="button"
@@ -146,36 +218,37 @@ export function PartnersSection() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 border-l border-t border-[#EAEAEA] sm:grid-cols-3">
-                {hiddenPartners.map((partner) => (
-                  <Link
-                    key={partner.id}
-                    href={`/partner/${partner.slug}`}
-                    onClick={() => setMoreOpen(false)}
-                    aria-label={`Buka halaman ${partner.name || partner.role}`}
-                    className="group flex min-h-[128px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
-                  >
-                    {partner.logo ? (
-                      <PartnerLogo
-                        emblemSrc={partner.logo.emblemSrc}
-                        wordmarkSrc={partner.logo.wordmarkSrc}
-                        name={partner.name}
-                        size="tile"
-                        className="opacity-85 transition-opacity duration-200 group-hover:opacity-100"
-                      />
-                    ) : partner.name ? (
-                      <span className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                        {partner.name}
+                {hiddenPartners.map((partner) =>
+                  partner.logo ? (
+                    <PartnerLogoTile
+                      key={partner.id}
+                      partner={partner}
+                      minHeightClass="min-h-[128px]"
+                      onNavigate={() => setMoreOpen(false)}
+                    />
+                  ) : (
+                    <Link
+                      key={partner.id}
+                      href={`/partner/${partner.slug}`}
+                      onClick={() => setMoreOpen(false)}
+                      aria-label={`Buka halaman ${partner.name || partner.role}`}
+                      className="group flex min-h-[128px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                    >
+                      {partner.name && (
+                        <span className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                          {partner.name}
+                        </span>
+                      )}
+                      <span className="font-mono text-xs text-[#737373]">
+                        {partner.role}
                       </span>
-                    ) : null}
-                    <span className="font-mono text-xs text-[#737373]">
-                      {partner.role}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                      Lihat
-                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
-                    </span>
-                  </Link>
-                ))}
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#737373] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                        Lihat
+                        <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+                      </span>
+                    </Link>
+                  )
+                )}
               </div>
             </motion.div>
           </motion.div>
