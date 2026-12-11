@@ -94,11 +94,13 @@ Path mark diambil dari `src/components/brand/matraMark.ts` (impor relatif dari p
 | Ukuran | 1920×1080 (16:9) | 1080×1350 (4:5) |
 | Komposisi | Artefak tersebar lebar; jendela aplikasi dengan sidebar | Artefak lebih sedikit (4); dunia 1920×1080 yang sama dengan kamera lebih dekat sehingga sidebar di luar bingkai; chip nama halaman di atas menggantikan sidebar |
 | Durasi | 20 detik, 30 fps (600 frame) | Sama |
-| Format | WebM (VP9) + MP4 (H.264) | Sama |
-| Target ukuran file | ≤ 3 MB per format | ≤ 2 MB per format |
+| Format | MP4 (H.264) | Sama |
+| Target ukuran file | ≤ 3 MB | ≤ 2 MB |
 | Poster | WebP dari frame 0:19 (kondisi terkelola) | Sama |
 
-Lokasi file render: `public/videos/hero-story/` (`desktop.webm`, `desktop.mp4`, `mobile.webm`, `mobile.mp4`, `poster-desktop.webp`, `poster-mobile.webp`).
+Lokasi file render: `public/videos/hero-story/` (`desktop.mp4`, `mobile.mp4`, `poster-desktop.webp`, `poster-mobile.webp`).
+
+WebM (VP9) sempat dirender tetapi dibuang: di Chrome dan Edge pada mesin Windows uji, file VP9 (termasuk yang dienkode langsung dengan ffmpeg) gagal dengan `PIPELINE_ERROR_DECODE`, dan decode error tidak membuat browser jatuh ke `<source>` MP4. H.264 terdukung dan dipercepat hardware di semua browser target.
 
 ## 7. Struktur proyek Remotion
 
@@ -120,12 +122,12 @@ motion/                       # proyek terpisah, tidak ikut bundle Next.js
 - Aplikasi Next mengecualikan `motion/` dari `tsconfig.json` dan konfigurasi ESLint.
 - Lisensi: Remotion gratis untuk perusahaan dengan maksimal 3 orang, termasuk penggunaan komersial. Bila tim Matra lebih dari 3 orang, perlu lisensi Company.
 
-## 8. Integrasi ke situs (fase 2, setelah v1 disetujui)
+## 8. Integrasi ke situs (fase 2)
 
-- **Urutan halaman**: banner hero (dengan aurora) → **section video** → Workspace Preview → Module Marquee → dan seterusnya. Untuk itu `HeroSection` dipecah: banner tetap di `HeroSection`, sedangkan band Workspace Preview pindah ke komponen sendiri, sehingga video bisa disisipkan di antaranya. Alurnya: janji di hero, cerita di video, lalu pengunjung mencoba sendiri di preview.
-- **Komponen** `HeroStoryVideo`: judul section singkat (draf: "Dari berantakan, menjadi terkelola."), satu kalimat pengantar, lalu video dalam bingkai membulat berlatar `#FAFAFA`.
+- **Urutan halaman**: banner hero (dengan aurora) → **section video** → Workspace Preview → Module Marquee → dan seterusnya. Untuk itu `HeroSection` dipecah: banner tetap di `HeroSection`, sedangkan band Workspace Preview pindah ke `WorkspacePreviewSection`, sehingga video bisa disisipkan di antaranya. Alurnya: janji di hero, cerita di video, lalu pengunjung mencoba sendiri di preview.
+- **Komponen** `HeroStorySection` (`#cerita`): eyebrow, judul "Dari berantakan, menjadi terkelola.", satu kalimat pengantar, lalu video dalam bingkai membulat berlatar `#FAFAFA`.
 - **Perilaku video**:
-  - `autoPlay muted loop playsInline`, `preload="none"`.
+  - `muted loop playsInline`, `preload="none"`, tanpa atribut `autoPlay`: pemutaran dimulai lewat `play()` dari IntersectionObserver, supaya video yang tersembunyi tidak ikut terunduh.
   - Dua elemen `<video>` (desktop dan mobile) yang ditampilkan bergantian lewat CSS breakpoint `md`. Pemutaran dikendalikan IntersectionObserver, sehingga hanya video yang terlihat yang diunduh dan diputar.
   - Berhenti saat kurang dari 25% terlihat, lanjut saat terlihat kembali.
   - Tombol Jeda/Putar di pojok bingkai (WCAG 2.2.2).

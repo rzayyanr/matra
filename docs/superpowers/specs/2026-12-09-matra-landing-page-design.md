@@ -56,9 +56,9 @@ All routes render `Navbar` + `Footer`. Standalone pages use an `h1` for their ti
    - `Why Us?` dropdown: `Tentang Matra` (`/tentang`), `Prinsip Kerja` (`/prinsip-kerja`), `Partner Kami` (`/partner`), each with a one-line description. All open in the same tab. Opens on hover or click; closes on Escape, outside pointer, or focus leaving.
    - Right: `WhatsApp` link + `Jadwalkan Demo` button.
    - Mobile (`< md`): drawer menu followed by the two CTAs. `Why Us?` is a collapsible dropdown (chevron, `aria-expanded` / `aria-controls`, animated height) that mirrors the desktop items with descriptions. Toggling the drawer or choosing a link closes the submenu.
-2. **Hero (`HeroSection.tsx`)**
-   - Band 1: full-viewport banner (`100svh` minus navbar height) with `HeroAuroraBackground` (18 grayscale ribbons) and the architectural grid. Centered headline, subheadline, dual CTA (`Jadwalkan Demo`, `Konsultasi via WhatsApp`).
-   - Band 2 (`#preview`): `WorkspacePreview` inside the editorial rail, with a small scroll-linked parallax.
+2. **Hero (`HeroSection.tsx`)**: full-viewport banner (`100svh` minus navbar height) with `HeroAuroraBackground` (18 grayscale ribbons) and the architectural grid. Centered headline, subheadline, dual CTA (`Jadwalkan Demo`, `Konsultasi via WhatsApp`).
+   - **Story video (`HeroStorySection.tsx`, `#cerita`)**: Remotion-rendered loop (16:9 from `md`, 4:5 below) between the banner and the preview. Plays muted only while at least 25% visible, has a `Jeda` / `Putar` button, and does not autoplay under reduced motion. Details in `2026-12-11-hero-story-video-design.md`.
+   - **Preview band (`WorkspacePreviewSection.tsx`, `#preview`)**: `WorkspacePreview` inside the editorial rail, with a small scroll-linked parallax.
 3. **Interactive Workspace Preview (`WorkspacePreview.tsx`)**
    - Faux app window: window chrome, URL label `app.matra.id / workspace`, tenant `PT Sinar Niaga`, `Auto` / `Jeda` autoplay toggle.
    - Three modules auto-cycle every 6.5 s. Manual tab or sidebar selection stops autoplay. A desktop sidebar (`lg+`) mirrors the tabs.
@@ -114,4 +114,4 @@ The engineering principles panel is no longer on the landing page; it lives on `
 - `npm run build` succeeds cleanly, including static generation of every `/partner/[slug]`.
 - Live browser audit at desktop (`1440×900`) and mobile (`375×812`): zero horizontal overflow, zero console/network errors.
 - Interactive checks: Workspace tabs, autoplay toggle and warehouse filters; Platform Bento rule stepper; Arsitektur tabs + canvas (new mark centered in the core tile); FAQ accordion; closing CTA agenda; Navbar dropdown (hover, click, Escape, outside click); mobile drawer and its `Why Us?` dropdown (opens, closes, resets when the drawer toggles); partner grid `N+` dialog and logo hover; partner detail pages and 404 for unknown slugs; Demo modal validation, `defaultNeed` pre-fill, and WhatsApp URL generation.
-- Reduced motion (`prefers-reduced-motion: reduce`): marquee, beams and ribbons stop; Workspace Preview, Arsitektur and agenda timers stop; `SignalsCanvas` draws one static frame; content stays fully readable.
+- Reduced motion (`prefers-reduced-motion: reduce`): marquee, beams and ribbons stop; Workspace Preview, Arsitektur and agenda timers stop; the story video shows its poster until `Putar` is pressed; `SignalsCanvas` draws one static frame; content stays fully readable.

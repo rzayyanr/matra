@@ -42,7 +42,7 @@ Nilai ini di-inline ke bundle saat build, sehingga perubahan butuh build/deploy 
 
 | Route | Isi |
 |---|---|
-| `/` | Landing: Hero + Workspace Preview interaktif (ERP, CRM, Keuangan), Module Marquee, Platform (`#platform`), Arsitektur Data (`#arsitektur`), Layanan Custom (`#layanan`), FAQ (`#faq`), Closing CTA |
+| `/` | Landing: Hero, Video Cerita Matra (`#cerita`), Workspace Preview interaktif (ERP, CRM, Keuangan), Module Marquee, Platform (`#platform`), Arsitektur Data (`#arsitektur`), Layanan Custom (`#layanan`), FAQ (`#faq`), Closing CTA |
 | `/tentang` | Visi, pendekatan & cara kerja, hasil untuk bisnis, lalu CTA demo |
 | `/prinsip-kerja` | Tiga prinsip engineering |
 | `/partner` | Grid klien & partner |
@@ -66,7 +66,7 @@ src/
     preview/           WorkspacePreview, ErpView, CrmView, FinanceView
     sections/          Section landing, halaman partner, dan visual pendukung
 public/partners/<slug>/  Aset logo partner (emblem + wordmark)
-public/videos/hero-story/  Hasil render video cerita (MP4, WebM, poster)
+public/videos/hero-story/  Hasil render video cerita (MP4 + poster WebP)
 motion/                 Proyek video Remotion terpisah, lihat motion/README.md
 docs/superpowers/specs/  Spesifikasi desain
 ```

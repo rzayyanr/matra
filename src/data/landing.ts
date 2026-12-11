@@ -63,6 +63,28 @@ export const heroData = {
   },
 };
 
+export const heroStoryData = {
+  eyebrow: "Dari pesanan sampai kas masuk",
+  title: "Dari berantakan, menjadi terkelola.",
+  description:
+    "Spreadsheet berlapis revisi, chat yang tercecer, dan tagihan yang terselip pindah ke satu sistem. Penjualan, stok, faktur, dan persetujuan lalu bergerak bersama.",
+  videoLabel: "Animasi: operasional yang berantakan dirapikan oleh Matra",
+  summary:
+    "Ringkasan video: file spreadsheet dengan banyak versi, pesan chat, email tagihan, catatan tempel, dan panggilan tak terjawab ditarik masuk ke Matra. Setelah itu tampil lima halaman aplikasi: Dashboard, Inventori, Penjualan, Faktur & Keuangan, dan Persetujuan. Semua angka adalah contoh data simulasi.",
+  // Hanya MP4 (H.264): decoder VP9 sebagian perangkat Windows gagal di tengah
+  // pemutaran, dan decode error tidak jatuh ke <source> berikutnya.
+  videos: {
+    desktop: {
+      src: "/videos/hero-story/desktop.mp4",
+      poster: "/videos/hero-story/poster-desktop.webp",
+    },
+    mobile: {
+      src: "/videos/hero-story/mobile.mp4",
+      poster: "/videos/hero-story/poster-mobile.webp",
+    },
+  },
+};
+
 export const workspaceTabs: {
   id: WorkspaceTabId;
   label: string;

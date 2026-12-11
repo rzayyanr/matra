@@ -16,8 +16,8 @@ npm run studio            # Remotion Studio untuk preview frame demi frame
 | Script | Fungsi |
 |---|---|
 | `npm run studio` | Preview di Remotion Studio |
-| `npm run render:desktop` | Render `desktop.mp4`, `desktop.webm`, `poster-desktop.webp` (1920×1080) |
-| `npm run render:mobile` | Render `mobile.mp4`, `mobile.webm`, `poster-mobile.webp` (1080×1350) |
+| `npm run render:desktop` | Render `desktop.mp4` dan `poster-desktop.webp` (1920×1080) |
+| `npm run render:mobile` | Render `mobile.mp4` dan `poster-mobile.webp` (1080×1350) |
 | `npm run render:all` | Keduanya |
 | `npm run lint` | ESLint + TypeScript |
 

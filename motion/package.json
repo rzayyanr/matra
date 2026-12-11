@@ -30,8 +30,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render:desktop": "remotion render HeroStoryDesktop ../public/videos/hero-story/desktop.mp4 --codec=h264 --crf=26 --license-key=free-license && remotion render HeroStoryDesktop ../public/videos/hero-story/desktop.webm --codec=vp9 --crf=42 --license-key=free-license && remotion still HeroStoryDesktop ../public/videos/hero-story/poster-desktop.webp --frame=575 --image-format=webp --license-key=free-license",
-    "render:mobile": "remotion render HeroStoryMobile ../public/videos/hero-story/mobile.mp4 --codec=h264 --crf=27 --license-key=free-license && remotion render HeroStoryMobile ../public/videos/hero-story/mobile.webm --codec=vp9 --crf=44 --license-key=free-license && remotion still HeroStoryMobile ../public/videos/hero-story/poster-mobile.webp --frame=566 --image-format=webp --license-key=free-license",
+    "render:desktop": "remotion render HeroStoryDesktop ../public/videos/hero-story/desktop.mp4 --codec=h264 --crf=26 --license-key=free-license && remotion still HeroStoryDesktop ../public/videos/hero-story/poster-desktop.webp --frame=575 --image-format=webp --license-key=free-license",
+    "render:mobile": "remotion render HeroStoryMobile ../public/videos/hero-story/mobile.mp4 --codec=h264 --crf=27 --license-key=free-license && remotion still HeroStoryMobile ../public/videos/hero-story/poster-mobile.webp --frame=566 --image-format=webp --license-key=free-license",
     "render:all": "npm run render:desktop && npm run render:mobile"
   },
   "allowScripts": {
