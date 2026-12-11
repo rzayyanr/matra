@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PartnerLogo } from "@/components/sections/PartnerLogo";
 import { partnersData } from "@/data/landing";
 
 type PartnerParams = Promise<{ slug: string }>;
@@ -60,7 +61,19 @@ export default async function PartnerDetailPage({
               Semua partner
             </Link>
 
-            <p className="mt-10 font-mono text-xs text-[#737373]">
+            {partner.logo && (
+              <PartnerLogo
+                emblemSrc={partner.logo.emblemSrc}
+                wordmarkSrc={partner.logo.wordmarkSrc}
+                name={partner.name || partner.role}
+                size="detail"
+                className="mt-10"
+              />
+            )}
+
+            <p
+              className={`${partner.logo ? "mt-5" : "mt-10"} font-mono text-xs text-[#737373]`}
+            >
               {partner.role}
             </p>
             <h1 className="mt-2.5 max-w-3xl text-3xl font-semibold tracking-[-0.03em] leading-[1.15] text-[#0A0A0A] sm:text-4xl 2xl:text-[42px]">
@@ -70,6 +83,25 @@ export default async function PartnerDetailPage({
               {partner.about ||
                 "Penjelasan singkat tentang mitra ini akan dilengkapi."}
             </p>
+
+            {(partner.location || partner.website) && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#737373]">
+                {partner.location && (
+                  <span className="font-mono">{partner.location}</span>
+                )}
+                {partner.website && (
+                  <a
+                    href={partner.website.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[#0A0A0A] underline decoration-[#D4D4D4] underline-offset-4 transition-colors hover:decoration-[#0A0A0A]"
+                  >
+                    {partner.website.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </section>
 
@@ -82,6 +114,22 @@ export default async function PartnerDetailPage({
               {partner.built ||
                 "Ruang lingkup pekerjaan bersama mitra ini akan dilengkapi."}
             </p>
+            {partner.deliverables && partner.deliverables.length > 0 && (
+              <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
+                {partner.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] px-4 py-3 text-sm leading-relaxed text-[#525252]"
+                  >
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0A0A0A]"
+                      strokeWidth={1.75}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       </main>

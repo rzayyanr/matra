@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { partnersData } from "@/data/landing";
 import { EASE_OUT_EXPO, Reveal } from "@/components/motion/MotionPrimitives";
+import { PartnerLogo } from "./PartnerLogo";
 
 export function PartnersSection() {
   const [moreOpen, setMoreOpen] = useState(false);
@@ -55,8 +56,21 @@ export function PartnersSection() {
                 key={partner.id}
                 href={`/partner/${partner.slug}`}
                 aria-label={`Buka halaman ${partner.name || partner.role}`}
-                className="group flex min-h-[148px] flex-col items-center justify-center gap-1.5 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                className="group flex min-h-[148px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
               >
+                {partner.logo ? (
+                  <PartnerLogo
+                    emblemSrc={partner.logo.emblemSrc}
+                    wordmarkSrc={partner.logo.wordmarkSrc}
+                    name={partner.name}
+                    size="tile"
+                    className="opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                ) : partner.name ? (
+                  <span className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                    {partner.name}
+                  </span>
+                ) : null}
                 <span className="font-mono text-[11px] text-[#737373]">
                   {partner.role}
                 </span>
@@ -138,8 +152,21 @@ export function PartnersSection() {
                     href={`/partner/${partner.slug}`}
                     onClick={() => setMoreOpen(false)}
                     aria-label={`Buka halaman ${partner.name || partner.role}`}
-                    className="group flex min-h-[128px] flex-col items-center justify-center gap-1.5 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                    className="group flex min-h-[128px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
                   >
+                    {partner.logo ? (
+                      <PartnerLogo
+                        emblemSrc={partner.logo.emblemSrc}
+                        wordmarkSrc={partner.logo.wordmarkSrc}
+                        name={partner.name}
+                        size="tile"
+                        className="opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                      />
+                    ) : partner.name ? (
+                      <span className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                        {partner.name}
+                      </span>
+                    ) : null}
                     <span className="font-mono text-xs text-[#737373]">
                       {partner.role}
                     </span>

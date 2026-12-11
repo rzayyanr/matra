@@ -372,6 +372,27 @@ export const principlesData = {
   ],
 } as const;
 
+export interface PartnerLogoAsset {
+  emblemSrc: string;
+  wordmarkSrc: string;
+}
+
+export interface PartnerItem {
+  id: string;
+  slug: string;
+  name: string;
+  role: string;
+  about: string;
+  built: string;
+  logo?: PartnerLogoAsset;
+  location?: string;
+  website?: {
+    label: string;
+    href: string;
+  };
+  deliverables?: string[];
+}
+
 export const partnersData = {
   eyebrow: "Klien & Partner",
   title: "Yang membangun bersama kami.",
@@ -379,7 +400,31 @@ export const partnersData = {
     "Bisnis, sekolah, dan komunitas yang memakai sistem Matra atau berkolaborasi dalam program bersama.",
   visibleCount: 7,
   partners: [
-    { id: "partner-1", slug: "mitra-1", name: "", role: "Business Incubator", about: "", built: "" },
+    {
+      id: "mash-studio",
+      slug: "mash-studio",
+      name: "Mash Studio",
+      role: "Digital Partner",
+      logo: {
+        emblemSrc: "/partners/mash-studio/mash-mark.png",
+        wordmarkSrc: "/partners/mash-studio/mash-wordmark.png",
+      },
+      location: "Depok, Indonesia",
+      website: {
+        label: "@mashstudio.co",
+        href: "https://www.instagram.com/mashstudio.co/",
+      },
+      about:
+        "Mash Studio adalah praktik desain interior dan furnitur berbasis di Depok yang didirikan oleh Muhammad Farhan Sodik. Berangkat dari riset ergonomi, eksplorasi material lokal seperti rotan, bambu, dan kayu mahoni, serta narasi budaya Nusantara, Mash Studio merancang furnitur dan ruang interior yang adaptif dan fungsional.",
+      built:
+        "Website portofolio dan katalog karya digital berdesain editorial untuk memamerkan proyek furnitur dan ruang interior Mash Studio (Kwasa, Wuuluu, Go'ib, Banana Paper, dan Nityam). Dilengkapi filter kategori interaktif, modal detail proyek dengan galeri konstruksi serta daftar material, interaksi visual khusus, dan jalur kontak langsung ke WhatsApp serta Instagram studio.",
+      deliverables: [
+        "Website portofolio responsif dengan desain editorial",
+        "Katalog karya terstruktur dengan filter kategori (Seating, Table, Built-In)",
+        "Modal detail proyek lengkap dengan galeri 3D, maket fisik, dan daftar material",
+        "Interaksi visual khusus dan integrasi kontak langsung WhatsApp & Instagram",
+      ],
+    },
     { id: "partner-2", slug: "mitra-2", name: "", role: "Digital Partner", about: "", built: "" },
     { id: "partner-3", slug: "mitra-3", name: "", role: "Digital Partner", about: "", built: "" },
     { id: "partner-4", slug: "mitra-4", name: "", role: "Digital Partner", about: "", built: "" },
@@ -391,8 +436,8 @@ export const partnersData = {
     { id: "partner-10", slug: "mitra-10", name: "", role: "Education Partner", about: "", built: "" },
     { id: "partner-11", slug: "mitra-11", name: "", role: "Digital Partner", about: "", built: "" },
     { id: "partner-12", slug: "mitra-12", name: "", role: "Digital Partner", about: "", built: "" },
-  ],
-} as const;
+  ] as PartnerItem[],
+};
 
 export const faqData = {
   eyebrow: "Pertanyaan Umum",
