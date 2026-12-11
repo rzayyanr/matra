@@ -5,13 +5,6 @@ import { motion, MotionConfig } from "motion/react";
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
-export const SPRING_SNAPPY = {
-  type: "spring",
-  stiffness: 420,
-  damping: 34,
-  mass: 0.8,
-} as const;
-
 export const VIEWPORT_ONCE = {
   once: true,
   amount: 0.15,

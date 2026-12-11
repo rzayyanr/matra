@@ -124,7 +124,7 @@ motion/                       # proyek terpisah, tidak ikut bundle Next.js
 
 ## 8. Integrasi ke situs (fase 2)
 
-- **Urutan halaman**: banner hero (dengan aurora) → **section video** → Workspace Preview → Module Marquee → dan seterusnya. Untuk itu `HeroSection` dipecah: banner tetap di `HeroSection`, sedangkan band Workspace Preview pindah ke `WorkspacePreviewSection`, sehingga video bisa disisipkan di antaranya. Alurnya: janji di hero, cerita di video, lalu pengunjung mencoba sendiri di preview.
+- **Urutan halaman**: banner hero (dengan aurora) → **section video** → Module Marquee → dan seterusnya. Workspace Preview interaktif yang semula ada setelah video dihapus (PR #10): isinya mengulang cerita jendela aplikasi yang sama dan memakai data simulasi berbeda (nama klien dan angka), sehingga membingungkan. Link "Lihat contoh workspace" di `/tentang` diganti "Lihat cara kerjanya" ke `/#cerita`.
 - **Komponen** `HeroStorySection` (`#cerita`): eyebrow, judul "Dari berantakan, menjadi terkelola.", satu kalimat pengantar, lalu video dalam bingkai membulat berlatar `#FAFAFA`.
 - **Perilaku video**:
   - `muted loop playsInline`, `preload="none"`, tanpa atribut `autoPlay`: pemutaran dimulai lewat `play()` dari IntersectionObserver, supaya video yang tersembunyi tidak ikut terunduh.

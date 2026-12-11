@@ -19,7 +19,7 @@ const SECTION_TITLE =
 const TEXT_LINK =
   "group inline-flex items-center gap-1.5 text-sm font-medium text-[#0A0A0A] underline decoration-[#D4D4D4] underline-offset-4 transition-colors hover:decoration-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]";
 
-/** Ikon sama dengan tab modul di WorkspacePreview, supaya modulnya mudah dikenali. */
+/** Ikon modul Matra: stok, penjualan, arus kas. */
 const OUTCOME_ICONS: Record<AboutOutcomeId, LucideIcon> = {
   stok: Boxes,
   penjualan: Users,
