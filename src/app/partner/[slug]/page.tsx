@@ -62,13 +62,14 @@ export default async function PartnerDetailPage({
             </Link>
 
             {partner.logo && (
-              <PartnerLogo
-                emblemSrc={partner.logo.emblemSrc}
-                wordmarkSrc={partner.logo.wordmarkSrc}
-                name={partner.name || partner.role}
-                size="detail"
-                className="mt-10"
-              />
+              <div className="mt-10">
+                <PartnerLogo
+                  emblemSrc={partner.logo.emblemSrc}
+                  wordmarkSrc={partner.logo.wordmarkSrc}
+                  name={partner.name || partner.role}
+                  size="detail"
+                />
+              </div>
             )}
 
             <p
