@@ -73,7 +73,7 @@ docs/superpowers/specs/  Spesifikasi desain
 
 - **Copy dan data demo**: edit `src/data/landing.ts`. Komponen hanya membaca data dari file ini.
 - **Kontak (email, lokasi, pesan default WhatsApp)**: edit `src/config/site.ts`. Nomor WhatsApp diatur lewat environment.
-- **Menu navbar**: edit `navItems` di `src/config/navigation.ts`. Urutan array = urutan menu. Footer kolom "Navigasi" otomatis memakai link langsung (tanpa dropdown).
+- **Menu navbar**: edit `navItems` di `src/config/navigation.ts`. Urutan array = urutan menu. Kolom "Navigasi" di footer otomatis memakai semua link yang sama, termasuk isi dropdown "Why Us?", dengan urutan yang sama.
 - **Menambah partner**: isi entri di `partnersData.partners` (`id`, `slug`, `name`, `role`, `about`, `built`, opsional `logo`, `location`, `website`, `deliverables`). Simpan logo sebagai PNG transparan di `public/partners/<slug>/`. Logo dirender lewat CSS mask, jadi hanya bentuk (alpha) yang dipakai dan warnanya mengikuti tema monokrom. Halaman `/partner/<slug>` terbentuk otomatis saat build. Saat ini baru `mash-studio` yang terisi; `mitra-2` sampai `mitra-12` masih placeholder.
 
 ## Aturan penulisan

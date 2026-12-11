@@ -75,7 +75,7 @@ All routes render `Navbar` + `Footer`. Standalone pages use an `h1` for their ti
 7. **Custom Services (`CustomServices.tsx`, `#layanan`)**: 3-column hairline-divided grid (`Sistem & Integrasi Custom`, `Landing Page & Website Bisnis`, `Migrasi & Pendampingan Data`). Each column has an animated monochrome visual (`ServiceVisuals.tsx`), a numbered title, deliverables, and a `Diskusikan kebutuhan ini` link that opens the Demo modal pre-filled with the service's `defaultNeed`.
 8. **FAQ (`FaqSection.tsx`, `#faq`)**: Split layout. Left: intro + `Tanya langsung lewat WhatsApp` link. Right: single-open accordion with `#EAEAEA` bottom dividers and a `+` icon that rotates 45° when open. The first item is open by default.
 9. **Closing CTA (`ClosingCta.tsx`)**: Framed `#FAFAFA` panel with a vertical hairline grid and falling beams. Left: copy, dual CTA, three assurances (`Sesi 30 menit`, `Gratis tanpa komitmen`, `Langsung dengan engineer`). Right: `Alur Sesi Demo` agenda card (3 steps, cycling every 3.2 s; click stops autoplay) and weekly slot chips that open the Demo modal.
-10. **Footer (`Footer.tsx`)**: Brand blurb + location; `Solusi` links; `Navigasi` (direct `navItems` links only, dropdown groups excluded); `Kontak` (`siteConfig.email`, WhatsApp link, formatted `whatsappDisplay`).
+10. **Footer (`Footer.tsx`)**: Brand blurb + location; `Solusi` links; `Navigasi` (every `navItems` link in navbar order, with dropdown groups flattened, so `Tentang Matra`, `Prinsip Kerja`, and `Partner Kami` appear between `Layanan Custom` and `FAQ`); `Kontak` (`siteConfig.email`, WhatsApp link, formatted `whatsappDisplay`).
 
 The engineering principles panel is no longer on the landing page; it lives on `/prinsip-kerja`, and `/tentang` links to it.
 

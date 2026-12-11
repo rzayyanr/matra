@@ -4,6 +4,11 @@ import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { navItems, type NavLinkItem } from "@/config/navigation";
 import { MatraLogo } from "@/components/brand/MatraLogo";
 
+/** Urutan sama dengan navbar; item dropdown (mis. "Why Us?") ditampilkan sebagai link biasa. */
+const footerNavLinks = navItems.flatMap<NavLinkItem>((item) =>
+  "items" in item ? item.items : [item]
+);
+
 export function Footer() {
   const whatsappUrl = buildWhatsAppUrl(siteConfig.defaultWhatsAppMessage);
 
@@ -65,18 +70,16 @@ export function Footer() {
             <div>
               <h3 className="text-xs font-medium text-[#0A0A0A]">Navigasi</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#525252]">
-                {navItems
-                  .filter((item): item is NavLinkItem => "href" in item)
-                  .map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="transition-colors hover:text-[#0A0A0A]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
+                {footerNavLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-[#0A0A0A]"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
