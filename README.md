@@ -66,6 +66,8 @@ src/
     preview/           WorkspacePreview, ErpView, CrmView, FinanceView
     sections/          Section landing, halaman partner, dan visual pendukung
 public/partners/<slug>/  Aset logo partner (emblem + wordmark)
+public/videos/hero-story/  Hasil render video cerita (MP4, WebM, poster)
+motion/                 Proyek video Remotion terpisah, lihat motion/README.md
 docs/superpowers/specs/  Spesifikasi desain
 ```
 
