@@ -57,7 +57,7 @@ src/
     site.ts            Brand, kontak, nomor WhatsApp, builder URL/pesan WhatsApp
     navigation.ts      Menu navbar (link langsung + dropdown "Why Us?")
   data/
-    landing.ts         Semua copy dan data demo (hero, video cerita, layanan, partner, FAQ, dst.)
+    landing.ts         Semua copy dan data demo (hero, layanan, partner, FAQ, dst.)
   components/
     brand/             MatraLogo, matraMark.ts (geometri mark, satu sumber untuk SVG & canvas)
     layout/            Navbar, Footer
@@ -65,8 +65,6 @@ src/
     motion/            MotionProvider, Reveal, Stagger, konstanta easing
     sections/          Section landing, halaman partner, dan visual pendukung
 public/partners/<slug>/  Aset logo partner (emblem + wordmark)
-public/videos/hero-story/  Hasil render video cerita (MP4 + poster WebP)
-motion/                 Proyek video Remotion terpisah, lihat motion/README.md
 docs/superpowers/specs/  Spesifikasi desain
 ```
 
