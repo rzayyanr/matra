@@ -2,21 +2,88 @@ import { siteConfig, type NeedOption } from "@/config/site";
 
 export const heroData = {
   headline:
-    "Sistem digital dan aplikasi bisnis, dibangun mengikuti cara kerja tim Anda.",
+    "Ekosistem software untuk mendukung pertumbuhan bisnis dan lembaga di Indonesia.",
   subheadline:
-    "Matra membantu bisnis dan institusi beralih dari spreadsheet dan proses manual ke aplikasi web custom, sistem operasional terpadu (ERP, CRM, portal, hingga LMS), serta website bisnis yang rapi, cepat, dan siap bertumbuh.",
-  primaryCta: "Jadwalkan Demo",
-  secondaryCta: "Konsultasi via WhatsApp",
+    "Produk Matra seperti LMS, ERP, dan CRM saling terhubung dalam satu ekosistem, ditambah pengembangan aplikasi dan sistem custom sesuai kebutuhan Anda.",
+  primaryCta: "Lihat produk",
+  secondaryCta: "Konsultasi sistem custom",
   workspaceMeta: {
     urlLabel: "app.matra.id / workspace",
   },
 };
 
-export const platformSectionData = {
-  eyebrow: "Solusi Digital Matra",
-  title: "Satu fondasi sistem untuk seluruh alur kerja Anda.",
+export type ProductId = "lms" | "erp" | "crm";
+
+export interface ProductItem {
+  id: ProductId;
+  name: string;
+  status: string;
+  audience: string;
+  description: string;
+  features: string[];
+  cta: string;
+  need: NeedOption;
+}
+
+export const productsData = {
+  eyebrow: "Produk Matra",
+  title: "Produk yang saling terhubung, dipakai sesuai kebutuhan.",
   description:
-    "Baik untuk aplikasi internal custom, portal pengguna, maupun sistem operasional seperti ERP dan CRM, setiap modul saling terhubung tanpa perlu salin-tempel data antar spreadsheet atau chat yang tercecer.",
+    "Mulai dari satu produk, lalu tambahkan yang lain tanpa memindahkan data. Semua produk Matra memakai satu akun dan satu sumber data.",
+  products: [
+    {
+      id: "lms",
+      name: "Matra LMS",
+      status: "Segera hadir",
+      audience: "Lembaga pendidikan",
+      description:
+        "Kelas, materi, tugas, dan ujian online yang tetap aman saat sinyal putus. Rekap nilai siap diekspor.",
+      features: [
+        "Kelas, materi & tugas",
+        "Ujian online tahan sinyal putus",
+        "Rekap nilai & ekspor",
+      ],
+      cta: "Daftar pilot",
+      need: "Matra LMS",
+    },
+    {
+      id: "erp",
+      name: "Matra ERP",
+      status: "Dalam pengembangan",
+      audience: "Bisnis & operasional",
+      description:
+        "Pembelian, stok, dan keuangan dalam satu alur data, dari permintaan sampai laporan.",
+      features: [
+        "Pembelian & persediaan",
+        "Faktur & arus kas",
+        "Persetujuan berjenjang",
+      ],
+      cta: "Minta demo",
+      need: "Matra ERP",
+    },
+    {
+      id: "crm",
+      name: "Matra CRM",
+      status: "Dalam pengembangan",
+      audience: "Penjualan & layanan",
+      description:
+        "Riwayat pelanggan, penawaran, dan tindak lanjut tim tercatat rapi di satu tempat.",
+      features: [
+        "Pipeline & penawaran",
+        "Riwayat & kontak pelanggan",
+        "Pengingat tindak lanjut",
+      ],
+      cta: "Minta demo",
+      need: "Matra CRM",
+    },
+  ] as ProductItem[],
+};
+
+export const platformSectionData = {
+  eyebrow: "Satu Ekosistem",
+  title: "Satu akun, data yang saling terhubung.",
+  description:
+    "Produk Matra dan sistem custom yang kami bangun berbagi fondasi yang sama, sehingga data mengalir antar alur kerja tanpa salin-tempel antar spreadsheet atau chat yang tercecer.",
 };
 
 export interface CustomServiceItem {
@@ -31,7 +98,7 @@ export const customServicesData = {
   eyebrow: "Layanan & Pengembangan",
   title: "Dibangun sesuai kebutuhan, dari sistem inti hingga tampilan publik.",
   description:
-    "Tim engineer Matra merancang aplikasi web custom, sistem operasional bisnis, integrasi lintas layanan, hingga website yang selaras dengan proses kerja organisasi Anda.",
+    "Butuh yang tidak ada di produk kami? Tim engineer Matra merancang aplikasi web custom, integrasi lintas layanan, hingga website yang selaras dengan proses kerja Anda.",
   services: [
     {
       id: "custom-system",
@@ -39,7 +106,7 @@ export const customServicesData = {
       description:
         "Portal klien, LMS, sistem internal, ERP/CRM modular, hingga penghubung API ke payment gateway, ekspedisi, dan layanan pihak ketiga yang sudah Anda pakai.",
       deliverables: [
-        "Arsitektur modular sesuai SOP organisasi",
+        "Arsitektur modular sesuai SOP internal",
         "Integrasi WhatsApp, payment gateway & API eksternal",
         "Hak akses multi-peran & log audit aktivitas",
       ],
@@ -106,7 +173,7 @@ export const aboutData = {
       {
         label: "Yang kami bangun",
         value:
-          "Aplikasi web custom, sistem operasional (ERP/CRM/portal), website bisnis",
+          "Produk Matra LMS, ERP, dan CRM, serta aplikasi web dan sistem custom",
       },
       {
         label: "Cara memulai",
@@ -129,7 +196,7 @@ export const aboutData = {
           "Portal, LMS & aplikasi internal",
           "Dashboard & laporan real-time",
         ],
-        link: { label: "Lihat solusi", href: "/#platform" },
+        link: { label: "Lihat produk", href: "/#produk" },
       },
       {
         title: "Integrasi, migrasi & website bisnis",
@@ -170,7 +237,7 @@ export const aboutData = {
   outcome: {
     eyebrow: "Hasil untuk Anda",
     title:
-      "Organisasi yang tumbuh tanpa kehilangan kendali atas proses kerjanya.",
+      "Bisnis dan lembaga yang tumbuh tanpa kehilangan kendali atas proses kerjanya.",
     description:
       "Kami ingin pimpinan dan tim bisa memantau operasional, aktivitas pengguna, dan performa bisnis dari satu sistem yang sama, bukan dari rekap manual yang datang terlambat.",
     items: [
@@ -194,7 +261,7 @@ export const aboutData = {
       },
     ] as { id: AboutOutcomeId; title: string; detail: string }[],
     links: [
-      { label: "Lihat solusi kami", href: "/#platform" },
+      { label: "Lihat produk kami", href: "/#produk" },
       { label: "Prinsip kerja kami", href: "/prinsip-kerja" },
       { label: "Partner kami", href: "/partner" },
     ],
@@ -254,17 +321,94 @@ export const partnersData = {
         "Interaksi visual khusus dan integrasi kontak langsung WhatsApp & Instagram",
       ],
     },
-    { id: "partner-2", slug: "mitra-2", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-3", slug: "mitra-3", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-4", slug: "mitra-4", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-5", slug: "mitra-5", name: "", role: "Education Partner", about: "", built: "" },
-    { id: "partner-6", slug: "mitra-6", name: "", role: "Education Partner", about: "", built: "" },
-    { id: "partner-7", slug: "mitra-7", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-8", slug: "mitra-8", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-9", slug: "mitra-9", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-10", slug: "mitra-10", name: "", role: "Education Partner", about: "", built: "" },
-    { id: "partner-11", slug: "mitra-11", name: "", role: "Digital Partner", about: "", built: "" },
-    { id: "partner-12", slug: "mitra-12", name: "", role: "Digital Partner", about: "", built: "" },
+    {
+      id: "partner-2",
+      slug: "mitra-2",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-3",
+      slug: "mitra-3",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-4",
+      slug: "mitra-4",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-5",
+      slug: "mitra-5",
+      name: "",
+      role: "Education Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-6",
+      slug: "mitra-6",
+      name: "",
+      role: "Education Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-7",
+      slug: "mitra-7",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-8",
+      slug: "mitra-8",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-9",
+      slug: "mitra-9",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-10",
+      slug: "mitra-10",
+      name: "",
+      role: "Education Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-11",
+      slug: "mitra-11",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
+    {
+      id: "partner-12",
+      slug: "mitra-12",
+      name: "",
+      role: "Digital Partner",
+      about: "",
+      built: "",
+    },
   ] as PartnerItem[],
 };
 
@@ -274,6 +418,12 @@ export const faqData = {
   description:
     "Masih ada detail teknis atau kebutuhan spesifik yang belum tercantum? Tim kami siap menjawab langsung.",
   items: [
+    {
+      id: "products-status",
+      question: "Apakah produk Matra sudah bisa dipakai?",
+      answer:
+        "Matra LMS sedang disiapkan untuk pilot bersama lembaga pendidikan, sedangkan Matra ERP dan CRM masih dalam pengembangan. Daftar pilot atau minta demo untuk ikut lebih awal. Pengembangan sistem custom sudah bisa dimulai sekarang.",
+    },
     {
       id: "start-small",
       question: "Apakah harus langsung membangun sistem lengkap sejak awal?",
@@ -295,7 +445,8 @@ export const faqData = {
     },
     {
       id: "data-ownership",
-      question: "Bagaimana dengan keamanan dan kepemilikan data perusahaan kami?",
+      question:
+        "Bagaimana dengan keamanan dan kepemilikan data perusahaan kami?",
       answer:
         "Seluruh data operasional, daftar pelanggan, dan transaksi sepenuhnya milik perusahaan Anda. Sistem dilengkapi pemisahan hak akses per peran, pencatatan riwayat perubahan, serta opsi ekspor data penuh kapan pun dibutuhkan.",
     },
@@ -310,9 +461,9 @@ export const faqData = {
 };
 
 export const closingCtaData = {
-  title: "Siap merapikan sistem digital organisasi Anda?",
+  title: "Siap membawa bisnis atau lembaga Anda ke satu ekosistem?",
   description:
-    "Jadwalkan sesi demo & konsultasi 30 menit untuk melihat bagaimana Matra merancang aplikasi web custom, sistem operasional (ERP/CRM), atau website sesuai alur kerja Anda.",
+    "Jadwalkan sesi demo & konsultasi 30 menit untuk membahas produk Matra yang cocok atau sistem custom sesuai alur kerja Anda.",
   primaryCta: "Jadwalkan Demo Gratis",
   secondaryCta: "Chat via WhatsApp",
 };

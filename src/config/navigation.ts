@@ -18,8 +18,26 @@ export type NavItem = NavLinkItem | NavGroupItem;
 
 /** Urutan menu navbar mengikuti urutan array ini. */
 export const navItems: NavItem[] = [
-  { label: "Solusi", href: "/#platform" },
-  { label: "Arsitektur", href: "/#arsitektur" },
+  {
+    label: "Produk",
+    items: [
+      {
+        label: "Matra LMS",
+        description: "Kelas, tugas, dan ujian online untuk lembaga pendidikan",
+        href: "/#produk-lms",
+      },
+      {
+        label: "Matra ERP",
+        description: "Pembelian, stok, dan keuangan dalam satu alur",
+        href: "/#produk-erp",
+      },
+      {
+        label: "Matra CRM",
+        description: "Pelanggan, penawaran, dan tindak lanjut tim",
+        href: "/#produk-crm",
+      },
+    ],
+  },
   { label: "Layanan", href: "/#layanan" },
   {
     label: "Why Us?",

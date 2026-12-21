@@ -13,6 +13,9 @@ import { MatraLogo } from "@/components/brand/MatraLogo";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 
 const NEED_OPTIONS: NeedOption[] = [
+  "Matra LMS",
+  "Matra ERP",
+  "Matra CRM",
   "Aplikasi Web & Sistem Custom",
   "Sistem Operasional (ERP/CRM)",
   "Website & Landing Page",
