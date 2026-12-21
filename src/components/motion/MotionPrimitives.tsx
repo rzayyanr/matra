@@ -77,9 +77,11 @@ export function StaggerContainer({
 export function StaggerItem({
   children,
   className,
+  id,
 }: {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
     <motion.div
@@ -91,6 +93,7 @@ export function StaggerItem({
           transition: { duration: 0.5, ease: EASE_OUT_EXPO },
         },
       }}
+      id={id}
       className={className}
     >
       {children}
