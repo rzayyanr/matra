@@ -19,9 +19,9 @@ export function Footer() {
           <div className="md:col-span-5">
             <MatraLogo size={22} />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#525252]">
-              Partner transformasi digital untuk bisnis Indonesia. Platform ERP
-              dan CRM siap pakai serta pengembangan sistem dan landing page
-              custom.
+              Studio sistem dan transformasi digital untuk bisnis dan institusi
+              Indonesia. Aplikasi web custom, sistem operasional terpadu, serta
+              website bisnis.
             </p>
             <p className="mt-4 font-mono text-xs text-[#737373]">
               {siteConfig.location}
@@ -34,10 +34,10 @@ export function Footer() {
               <ul className="mt-3 space-y-2.5 text-sm text-[#525252]">
                 <li>
                   <Link
-                    href="/#platform"
+                    href="/#layanan"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    ERP & Inventori
+                    Aplikasi Web & Sistem Custom
                   </Link>
                 </li>
                 <li>
@@ -45,7 +45,7 @@ export function Footer() {
                     href="/#platform"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    CRM & Penjualan
+                    Sistem Operasional (ERP/CRM)
                   </Link>
                 </li>
                 <li>
@@ -53,7 +53,7 @@ export function Footer() {
                     href="/#layanan"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    Sistem Custom
+                    Website & Landing Page
                   </Link>
                 </li>
                 <li>
@@ -61,7 +61,7 @@ export function Footer() {
                     href="/#layanan"
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    Landing Page Bisnis
+                    Integrasi & Migrasi Data
                   </Link>
                 </li>
               </ul>

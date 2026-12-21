@@ -7,7 +7,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 export const metadata: Metadata = {
   title: "Tentang Matra | Visi Kami",
   description:
-    "Visi, pendekatan, dan cara kerja Matra dalam membangun platform ERP, CRM, dan sistem custom untuk bisnis yang sedang bertumbuh di Indonesia.",
+    "Visi, pendekatan, dan cara kerja Matra dalam membangun aplikasi web custom, sistem operasional (ERP, CRM, portal, LMS), dan website bisnis di Indonesia.",
 };
 
 export default function TentangPage() {

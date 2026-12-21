@@ -12,18 +12,18 @@ import {
 
 const ERP_FLOW_NODES = [
   {
-    step: "01 / Pembelian",
-    title: "Purchase Order",
-    meta: "PO-2026-114",
+    step: "01 / Input",
+    title: "Permintaan & Order",
+    meta: "REQ-2026-114",
   },
   {
-    step: "02 / Gudang",
-    title: "Penerimaan Stok",
-    meta: "+240 unit masuk",
+    step: "02 / Proses",
+    title: "Eksekusi & Validasi",
+    meta: "Terverifikasi tim",
   },
   {
-    step: "03 / Keuangan",
-    title: "Faktur & Jurnal",
+    step: "03 / Pencatatan",
+    title: "Laporan & Arsip",
     meta: "Tercatat otomatis",
   },
 ] as const;
@@ -31,14 +31,14 @@ const ERP_FLOW_NODES = [
 const AUTOMATION_RULES = [
   {
     id: "rule-1",
-    label: "Nilai PO",
+    label: "Pengajuan",
     value: "> Rp 25 Jt",
     status: "Terdeteksi",
   },
   {
     id: "rule-2",
     label: "Approval",
-    value: "Direktur Ops",
+    value: "Kepala Divisi",
     status: "Disetujui",
   },
   {
@@ -129,12 +129,12 @@ export function PlatformBento() {
                 <Layers className="h-4 w-4" strokeWidth={1.5} />
               </div>
               <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                ERP Terintegrasi
+                Alur Kerja & Sistem Operasional
               </h3>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#525252]">
-                Pembelian barang, mutasi stok antar gudang, hingga penerbitan
-                faktur berjalan dalam satu alur data yang langsung memperbarui
-                catatan keuangan.
+                Hubungkan proses inti organisasi dalam satu alur data, mulai
+                dari pengajuan, operasional harian, hingga pencatatan dan
+                pelaporan otomatis.
               </p>
             </div>
 
@@ -241,12 +241,11 @@ export function PlatformBento() {
                 <Users className="h-4 w-4" strokeWidth={1.5} />
               </div>
               <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                CRM & Pipeline Klien
+                Portal, CRM & Aktivitas Pengguna
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-                Simpan riwayat penawaran, kontak PIC, dan jadwal follow-up agar
-                tidak ada peluang penjualan yang terlewat saat tim sales
-                bertambah.
+                Kelola interaksi klien, mitra, maupun tim internal dalam satu
+                tempat agar setiap progres dan tindak lanjut tercatat rapi.
               </p>
             </div>
 
@@ -276,9 +275,9 @@ export function PlatformBento() {
                 Automasi & Persetujuan
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#525252]">
-                Atur persetujuan pembelian, pengingat stok menipis, atau
-                notifikasi tagihan jatuh tempo secara otomatis sesuai aturan
-                internal.
+                Atur alur persetujuan berjenjang, pengingat jadwal, hingga
+                notifikasi otomatis ke WhatsApp dan email sesuai aturan
+                organisasi Anda.
               </p>
             </div>
 
@@ -344,8 +343,9 @@ export function PlatformBento() {
                 Dashboard & Laporan Real-Time
               </h3>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#525252]">
-                Pantau omzet harian, margin per kategori produk, dan piutang
-                berjalan dari satu layar tanpa menunggu rekap akhir bulan.
+                Pantau metrik utama, progres operasional, dan ringkasan
+                transaksi dari satu layar tanpa menunggu rekap manual di akhir
+                bulan.
               </p>
             </div>
 

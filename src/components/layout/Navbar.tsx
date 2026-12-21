@@ -113,15 +113,16 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                      className="absolute left-1/2 top-full z-50 w-[340px] -translate-x-1/2 pt-3"
+                      style={{ width: 360 }}
+                      className="absolute left-1/2 top-full z-50 w-[360px] min-w-[360px] -translate-x-1/2 pt-3"
                     >
-                      <div className="rounded-xl border border-[#EAEAEA] bg-white p-2 shadow-[0_18px_40px_-28px_rgba(10,10,10,0.35)]">
+                      <div className="w-full rounded-xl border border-[#EAEAEA] bg-white p-2.5 shadow-[0_18px_40px_-28px_rgba(10,10,10,0.35)]">
                         {item.items.map((link) => (
                           <Link
                             key={link.label}
                             href={link.href}
                             onClick={() => setOpenMenu(null)}
-                            className="block rounded-lg px-3 py-3 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+                            className="block rounded-lg px-3.5 py-3 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
                           >
                             <span className="block text-sm font-medium text-[#0A0A0A]">
                               {link.label}
