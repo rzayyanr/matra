@@ -24,8 +24,8 @@ export default function PrinsipKerjaPage() {
                 Cara kami membangun dan merawat sistem.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-[#525252]">
-                Tiga prinsip yang kami pegang di setiap proyek ERP, CRM, dan
-                sistem custom.
+                Tiga prinsip yang kami pegang di setiap proyek aplikasi web
+                custom, sistem operasional, dan website bisnis.
               </p>
             </Reveal>
 

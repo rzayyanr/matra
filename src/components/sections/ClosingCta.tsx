@@ -14,21 +14,24 @@ const AGENDA_CYCLE_MS = 3200;
 const DEMO_AGENDA_STEPS = [
   {
     number: "01",
-    title: "Pemetaan Alur Bisnis",
+    title: "Pemetaan Kebutuhan",
     duration: "10 mnt",
-    detail: "Bahas kendala spreadsheet, alur gudang, atau target sistem custom Anda.",
+    detail:
+      "Bahas proses kerja saat ini, kendala spreadsheet, atau target sistem yang ingin dibangun.",
   },
   {
     number: "02",
-    title: "Live Demo ERP & CRM",
+    title: "Eksplorasi Solusi & Demo",
     duration: "15 mnt",
-    detail: "Uji alur stok, pipeline penjualan, dan laporan arus kas langsung di Matra.",
+    detail:
+      "Lihat contoh arsitektur aplikasi custom, sistem operasional, atau portal yang relevan.",
   },
   {
     number: "03",
     title: "Estimasi & Roadmap",
     duration: "5 mnt",
-    detail: "Rekomendasi modul awal, timeline migrasi, dan skema biaya yang jelas.",
+    detail:
+      "Rekomendasi tahap awal, timeline pengerjaan, dan skema biaya yang transparan.",
   },
 ] as const;
 

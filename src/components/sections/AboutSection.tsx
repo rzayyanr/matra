@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Boxes, FileSpreadsheet, Users } from "lucide-react";
+import { ArrowRight, FileSpreadsheet, Layers, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { aboutData, heroData, type AboutOutcomeId } from "@/data/landing";
 import {
@@ -19,11 +19,11 @@ const SECTION_TITLE =
 const TEXT_LINK =
   "group inline-flex items-center gap-1.5 text-sm font-medium text-[#0A0A0A] underline decoration-[#D4D4D4] underline-offset-4 transition-colors hover:decoration-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]";
 
-/** Ikon modul Matra: stok, penjualan, arus kas. */
+/** Ikon hasil Matra: alur operasional, pelanggan & mitra, data & laporan. */
 const OUTCOME_ICONS: Record<AboutOutcomeId, LucideIcon> = {
-  stok: Boxes,
-  penjualan: Users,
-  "arus-kas": FileSpreadsheet,
+  operasional: Layers,
+  pengguna: Users,
+  laporan: FileSpreadsheet,
 };
 
 function LinkArrow() {

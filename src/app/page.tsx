@@ -2,7 +2,6 @@ import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { HeroStorySection } from "@/components/sections/HeroStorySection";
 import { ModuleMarquee } from "@/components/sections/ModuleMarquee";
 import { PlatformBento } from "@/components/sections/PlatformBento";
 import { DataSignalsSection } from "@/components/sections/DataSignalsSection";
@@ -16,7 +15,6 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
-        <HeroStorySection />
         <ModuleMarquee />
         <PlatformBento />
         <DataSignalsSection />

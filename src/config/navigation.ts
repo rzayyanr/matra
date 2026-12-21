@@ -18,9 +18,9 @@ export type NavItem = NavLinkItem | NavGroupItem;
 
 /** Urutan menu navbar mengikuti urutan array ini. */
 export const navItems: NavItem[] = [
-  { label: "Platform", href: "/#platform" },
+  { label: "Solusi", href: "/#platform" },
   { label: "Arsitektur", href: "/#arsitektur" },
-  { label: "Layanan Custom", href: "/#layanan" },
+  { label: "Layanan", href: "/#layanan" },
   {
     label: "Why Us?",
     items: [

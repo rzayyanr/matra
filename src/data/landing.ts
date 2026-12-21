@@ -1,9 +1,10 @@
 import { siteConfig, type NeedOption } from "@/config/site";
 
 export const heroData = {
-  headline: "Sistem operasional terpadu, dibangun sesuai cara bisnis Anda bekerja.",
+  headline:
+    "Sistem digital dan aplikasi bisnis, dibangun mengikuti cara kerja tim Anda.",
   subheadline:
-    "Matra membantu bisnis berkembang beralih dari spreadsheet yang terpecah ke platform ERP, CRM, hingga aplikasi dan landing page custom yang rapi, cepat, dan siap bertumbuh.",
+    "Matra membantu bisnis dan institusi beralih dari spreadsheet dan proses manual ke aplikasi web custom, sistem operasional terpadu (ERP, CRM, portal, hingga LMS), serta website bisnis yang rapi, cepat, dan siap bertumbuh.",
   primaryCta: "Jadwalkan Demo",
   secondaryCta: "Konsultasi via WhatsApp",
   workspaceMeta: {
@@ -34,10 +35,10 @@ export const heroStoryData = {
 };
 
 export const platformSectionData = {
-  eyebrow: "Platform Matra",
-  title: "Satu sumber data untuk seluruh divisi.",
+  eyebrow: "Solusi Digital Matra",
+  title: "Satu fondasi sistem untuk seluruh alur kerja Anda.",
   description:
-    "Setiap modul di Matra saling terhubung secara bawaan. Tidak perlu lagi menyalin data antar file Excel atau menanyakan status pesanan lewat chat yang tenggelam.",
+    "Baik untuk aplikasi internal custom, portal pengguna, maupun sistem operasional seperti ERP dan CRM, setiap modul saling terhubung tanpa perlu salin-tempel data antar spreadsheet atau chat yang tercecer.",
 };
 
 export interface CustomServiceItem {
@@ -49,46 +50,46 @@ export interface CustomServiceItem {
 }
 
 export const customServicesData = {
-  eyebrow: "Layanan Custom & Web",
-  title: "Butuh lebih dari sistem standar? Kami bangun sesuai alur Anda.",
+  eyebrow: "Layanan & Pengembangan",
+  title: "Dibangun sesuai kebutuhan, dari sistem inti hingga tampilan publik.",
   description:
-    "Selain platform ERP dan CRM inti, tim engineer Matra merancang sistem khusus, integrasi pihak ketiga, hingga website bisnis yang selaras dengan kebutuhan operasional Anda.",
+    "Tim engineer Matra merancang aplikasi web custom, sistem operasional bisnis, integrasi lintas layanan, hingga website yang selaras dengan proses kerja organisasi Anda.",
   services: [
     {
       id: "custom-system",
-      title: "Sistem & Integrasi Custom",
+      title: "Aplikasi Web & Sistem Custom",
       description:
-        "Aplikasi internal, portal vendor atau distributor, hingga penghubung API ke payment gateway, ekspedisi, dan software akuntansi yang sudah Anda pakai.",
+        "Portal klien, LMS, sistem internal, ERP/CRM modular, hingga penghubung API ke payment gateway, ekspedisi, dan layanan pihak ketiga yang sudah Anda pakai.",
       deliverables: [
-        "Arsitektur modular sesuai SOP perusahaan",
-        "Integrasi WhatsApp, payment gateway & kurir",
-        "Hak akses tim & log audit aktivitas",
+        "Arsitektur modular sesuai SOP organisasi",
+        "Integrasi WhatsApp, payment gateway & API eksternal",
+        "Hak akses multi-peran & log audit aktivitas",
       ],
-      defaultNeed: "Sistem Custom",
+      defaultNeed: "Aplikasi Web & Sistem Custom",
     },
     {
       id: "landing-page",
-      title: "Landing Page & Website Bisnis",
+      title: "Website, Katalog & Landing Page",
       description:
-        "Company profile, katalog produk B2B, dan landing page berkecepatan tinggi dengan desain editorial bersih untuk meningkatkan kredibilitas dan konversi.",
+        "Company profile, katalog produk atau layanan, portofolio, dan landing page berkecepatan tinggi dengan desain editorial bersih untuk meningkatkan kredibilitas dan konversi.",
       deliverables: [
         "Desain custom responsif di desktop & mobile",
         "Struktur SEO & performa Core Web Vitals",
-        "Terhubung langsung ke CRM & WhatsApp bisnis",
+        "Terhubung langsung ke sistem internal & WhatsApp",
       ],
-      defaultNeed: "Landing Page",
+      defaultNeed: "Website & Landing Page",
     },
     {
       id: "data-migration",
-      title: "Migrasi & Pendampingan Data",
+      title: "Migrasi, Integrasi & Pendampingan",
       description:
-        "Transisi terukur dari pembukuan manual atau puluhan file spreadsheet ke satu basis data yang rapi tanpa mengganggu operasional harian tim.",
+        "Transisi terukur dari pembukuan manual, aplikasi lama, atau puluhan file spreadsheet ke satu basis data terstruktur tanpa mengganggu aktivitas harian tim.",
       deliverables: [
-        "Pembersihan & pemetaan master data SKU/klien",
+        "Pembersihan & pemetaan master data",
         "Uji coba paralel sebelum go-live penuh",
         "Dokumentasi & sesi pelatihan per divisi",
       ],
-      defaultNeed: "ERP",
+      defaultNeed: "Integrasi & Migrasi Data",
     },
   ] as CustomServiceItem[],
 };
@@ -103,7 +104,7 @@ export const principlesData = {
     {
       title: "Antarmuka tenang, cepat dipelajari tim",
       detail:
-        "Kami menghindari layar penuh tombol rumit. Tim gudang, sales, dan keuangan bisa langsung bekerja tanpa kebingungan.",
+        "Kami menghindari layar penuh tombol rumit. Setiap divisi, dari admin hingga pimpinan, bisa langsung bekerja tanpa kurva belajar yang rumit.",
     },
     {
       title: "Akses langsung ke tim engineer",
@@ -113,7 +114,7 @@ export const principlesData = {
   ],
 } as const;
 
-export type AboutOutcomeId = "stok" | "penjualan" | "arus-kas";
+export type AboutOutcomeId = "operasional" | "pengguna" | "laporan";
 
 export const aboutData = {
   vision: {
@@ -126,34 +127,42 @@ export const aboutData = {
       { label: "Berbasis di", value: siteConfig.location },
       {
         label: "Yang kami bangun",
-        value: "Platform ERP & CRM, sistem custom, website bisnis",
+        value:
+          "Aplikasi web custom, sistem operasional (ERP/CRM/portal), website bisnis",
       },
-      { label: "Cara memulai", value: "Dari satu modul yang paling mendesak" },
+      {
+        label: "Cara memulai",
+        value: "Dari satu alur kerja yang paling mendesak",
+      },
     ],
   },
   approach: {
     eyebrow: "Pendekatan Kami",
     title: "Sistem yang menyesuaikan cara bisnis bekerja, bukan sebaliknya.",
     description:
-      "Alur kerja tim Anda kami petakan lebih dulu. Setelah itu sistem disusun dari modul siap pakai, dan bagian yang belum tersedia kami bangun khusus.",
+      "Alur kerja tim Anda kami petakan lebih dulu. Setelah itu sistem dibangun secara modular, memadukan komponen yang sudah teruji dengan fitur custom sesuai kebutuhan organisasi.",
     pillars: [
       {
-        title: "Platform ERP & CRM siap pakai",
+        title: "Aplikasi web & sistem operasional",
         detail:
-          "Inventori multi-gudang, CRM & pipeline B2B, serta keuangan dan laporan yang saling terhubung sejak hari pertama.",
-        items: ["Inventori & gudang", "CRM & penjualan", "Keuangan & laporan"],
-        link: { label: "Lihat platform", href: "/#platform" },
+          "Sistem operasional bisnis (ERP, CRM, inventori, keuangan), portal pelanggan/mitra, LMS, dan dashboard monitoring yang saling terhubung sejak hari pertama.",
+        items: [
+          "Sistem operasional & ERP/CRM",
+          "Portal, LMS & aplikasi internal",
+          "Dashboard & laporan real-time",
+        ],
+        link: { label: "Lihat solusi", href: "/#platform" },
       },
       {
-        title: "Pengembangan custom",
+        title: "Integrasi, migrasi & website bisnis",
         detail:
-          "Sistem internal, integrasi ke payment gateway, kurir, dan software akuntansi, hingga website bisnis dan migrasi data dari spreadsheet.",
+          "Penghubung API ke payment gateway, WhatsApp, dan layanan eksternal, migrasi data dari spreadsheet, hingga website company profile dan katalog produk.",
         items: [
-          "Sistem & integrasi custom",
-          "Landing page & website bisnis",
+          "Integrasi API & automasi",
+          "Website & landing page bisnis",
           "Migrasi & pendampingan data",
         ],
-        link: { label: "Lihat layanan custom", href: "/#layanan" },
+        link: { label: "Lihat layanan", href: "/#layanan" },
       },
     ],
     stepsTitle: "Cara kami bekerja",
@@ -161,17 +170,17 @@ export const aboutData = {
       {
         title: "Pemetaan alur",
         detail:
-          "Kami mempelajari alur gudang, penjualan, dan keuangan Anda, termasuk spreadsheet yang dipakai hari ini.",
+          "Kami mempelajari proses kerja, peran tim, dan alat yang dipakai hari ini, termasuk spreadsheet atau aplikasi lama yang perlu dirapikan.",
       },
       {
         title: "Mulai dari yang paling mendesak",
         detail:
-          "Satu kebutuhan diaktifkan lebih dulu, misalnya stok dan invoice atau CRM tim sales. Modul lain menyusul tanpa mengganti sistem.",
+          "Satu alur kerja diprioritaskan lebih dulu, misalnya aplikasi internal, portal pengguna, atau sistem operasional inti. Modul lain menyusul tanpa mengganti fondasi.",
       },
       {
         title: "Migrasi & go-live",
         detail:
-          "Master data dibersihkan dan diuji paralel sebelum go-live penuh. Modul inti umumnya siap dalam 1 hingga 3 minggu.",
+          "Data awal dirapikan dan diuji paralel sebelum go-live penuh. Proyek inti atau website umumnya siap dalam 1 hingga 3 minggu sesuai ruang lingkup.",
       },
       {
         title: "Pendampingan",
@@ -182,31 +191,32 @@ export const aboutData = {
   },
   outcome: {
     eyebrow: "Hasil untuk Anda",
-    title: "Bisnis yang tumbuh tanpa kehilangan kendali atas operasionalnya.",
+    title:
+      "Organisasi yang tumbuh tanpa kehilangan kendali atas proses kerjanya.",
     description:
-      "Kami ingin pemilik bisnis bisa melihat stok, penjualan, dan arus kas dalam satu layar, lalu mengambil keputusan dari data yang sama dengan timnya, bukan dari rekap yang datang terlambat.",
+      "Kami ingin pimpinan dan tim bisa memantau operasional, aktivitas pengguna, dan performa bisnis dari satu sistem yang sama, bukan dari rekap manual yang datang terlambat.",
     items: [
       {
-        id: "stok",
-        title: "Stok",
+        id: "operasional",
+        title: "Alur Operasional",
         detail:
-          "Posisi barang di setiap gudang, batas aman persediaan, dan barang yang perlu dipesan ulang.",
+          "Proses harian, status pekerjaan, dan persetujuan lintas divisi berjalan dalam satu sistem yang tercatat rapi.",
       },
       {
-        id: "penjualan",
-        title: "Penjualan",
+        id: "pengguna",
+        title: "Pelanggan & Mitra",
         detail:
-          "Pipeline prospek, riwayat penawaran, dan jadwal follow-up tim sales.",
+          "Portal mandiri, riwayat interaksi, dan tindak lanjut tim tersusun jelas tanpa pesan yang tercecer.",
       },
       {
-        id: "arus-kas",
-        title: "Arus kas",
+        id: "laporan",
+        title: "Data & Laporan",
         detail:
-          "Faktur, status pembayaran, dan tagihan jatuh tempo yang terhubung dengan stok.",
+          "Ringkasan kinerja, transaksi, dan indikator utama selalu mutakhir tanpa menunggu rekap manual.",
       },
     ] as { id: AboutOutcomeId; title: string; detail: string }[],
     links: [
-      { label: "Lihat cara kerjanya", href: "/#cerita" },
+      { label: "Lihat solusi kami", href: "/#platform" },
       { label: "Prinsip kerja kami", href: "/prinsip-kerja" },
       { label: "Partner kami", href: "/partner" },
     ],
@@ -288,21 +298,22 @@ export const faqData = {
   items: [
     {
       id: "start-small",
-      question: "Apakah harus langsung mengambil semua modul ERP dan CRM sekaligus?",
+      question: "Apakah harus langsung membangun sistem lengkap sejak awal?",
       answer:
-        "Tidak. Anda bisa mulai dari satu kebutuhan paling mendesak, misalnya pengelolaan stok dan invoice atau CRM tim sales terlebih dahulu, lalu mengaktifkan modul lain secara bertahap tanpa mengganti sistem.",
+        "Tidak. Anda bisa mulai dari satu kebutuhan paling mendesak, misalnya aplikasi internal, portal pengguna, sistem operasional (ERP/CRM), atau website bisnis terlebih dahulu, lalu mengembangkan modul lain secara bertahap tanpa mengganti sistem.",
     },
     {
       id: "timeline",
       question: "Berapa lama estimasi waktu hingga sistem siap dipakai?",
       answer:
-        "Untuk aktivasi modul inti Matra atau landing page bisnis, umumnya memakan waktu 1 hingga 3 minggu termasuk migrasi data awal. Untuk sistem dengan alur custom atau integrasi khusus, timeline disepakati di awal setelah sesi pemetaan proses.",
+        "Untuk website, landing page, atau aktivasi modul inti, umumnya memakan waktu 1 hingga 3 minggu termasuk penyiapan data awal. Untuk aplikasi web custom atau integrasi kompleks, timeline disepakati di awal setelah sesi pemetaan kebutuhan.",
     },
     {
       id: "integration",
-      question: "Bisakah terhubung dengan spreadsheet, WhatsApp, atau payment gateway?",
+      question:
+        "Bisakah terhubung dengan spreadsheet, WhatsApp, atau layanan pihak ketiga?",
       answer:
-        "Bisa. Matra mendukung impor dan ekspor data spreadsheet, notifikasi atau tindak lanjut via WhatsApp, serta integrasi API ke payment gateway, kurir pengiriman, maupun sistem akuntansi yang sudah berjalan.",
+        "Bisa. Sistem yang kami bangun mendukung impor dan ekspor data spreadsheet, notifikasi via WhatsApp atau email, serta integrasi API ke payment gateway, kurir pengiriman, maupun software lain yang sudah berjalan.",
     },
     {
       id: "data-ownership",
@@ -312,33 +323,34 @@ export const faqData = {
     },
     {
       id: "training",
-      question: "Apakah tim kami yang terbiasa memakai Excel akan didampingi saat transisi?",
+      question:
+        "Apakah tim kami yang terbiasa memakai cara manual atau Excel akan didampingi?",
       answer:
-        "Ya. Kami mendampingi proses pembersihan data awal, menyusun panduan singkat berbahasa Indonesia, dan mengadakan sesi pelatihan langsung bersama admin, tim gudang, sales, maupun keuangan hingga terbiasa.",
+        "Ya. Kami mendampingi proses perapihan data awal, menyusun panduan singkat berbahasa Indonesia, dan mengadakan sesi pelatihan bersama tim admin, operasional, maupun pimpinan hingga terbiasa memakai sistem baru.",
     },
   ],
 };
 
 export const closingCtaData = {
-  title: "Siap merapikan operasional bisnis Anda?",
+  title: "Siap merapikan sistem digital organisasi Anda?",
   description:
-    "Jadwalkan sesi demo 30 menit untuk melihat bagaimana Matra menyesuaikan sistem ERP, CRM, atau pengembangan custom dengan alur kerja perusahaan Anda.",
+    "Jadwalkan sesi demo & konsultasi 30 menit untuk melihat bagaimana Matra merancang aplikasi web custom, sistem operasional (ERP/CRM), atau website sesuai alur kerja Anda.",
   primaryCta: "Jadwalkan Demo Gratis",
   secondaryCta: "Chat via WhatsApp",
 };
 
 export const marqueeModules: string[] = [
-  "Inventori Multi-Gudang",
-  "CRM & Pipeline B2B",
-  "Faktur & Buku Besar",
-  "Purchase Order Otomatis",
+  "Aplikasi Web Custom",
+  "Sistem Operasional & ERP",
+  "CRM & Manajemen Klien",
+  "Portal Mitra & Pelanggan",
+  "LMS & Platform Edukasi",
+  "Dashboard & Laporan Real-Time",
   "Persetujuan Berjenjang",
-  "Notifikasi WhatsApp",
-  "Portal Distributor",
-  "Dashboard Arus Kas",
-  "Migrasi Spreadsheet",
-  "Landing Page Bisnis",
+  "Notifikasi & Automasi WhatsApp",
+  "Website & Katalog Bisnis",
   "Integrasi Payment Gateway",
+  "Migrasi Spreadsheet & Data",
   "Hak Akses & Audit Log",
 ];
 
@@ -352,20 +364,20 @@ export interface CrmSignalItem {
 export const crmSignalFeed: CrmSignalItem[] = [
   {
     id: "sig-1",
-    entity: "PT Nusantara Logistik",
-    event: "Masuk tahap Negosiasi",
-    meta: "Rp 175 Jt",
+    entity: "Portal Klien Nusantara",
+    event: "Pengajuan dokumen terverifikasi",
+    meta: "Selesai",
   },
   {
     id: "sig-2",
-    entity: "Gudang Bandung",
-    event: "Stok Kemasan Pouch menipis",
-    meta: "85 dus",
+    entity: "Kelas Batch 08",
+    event: "Pendaftaran peserta baru masuk",
+    meta: "+18 siswa",
   },
   {
     id: "sig-3",
-    entity: "PO-2026-114",
-    event: "Disetujui Direktur Operasional",
+    entity: "REQ-2026-114",
+    event: "Disetujui Kepala Divisi",
     meta: "Otomatis",
   },
   {
@@ -376,14 +388,14 @@ export const crmSignalFeed: CrmSignalItem[] = [
   },
   {
     id: "sig-5",
-    entity: "CV Karya Mandiri Jaya",
-    event: "Proposal multi-gudang dikirim",
-    meta: "Follow-up",
+    entity: "Gudang Bandung",
+    event: "Pengingat stok menipis dikirim",
+    meta: "85 dus",
   },
   {
     id: "sig-6",
     entity: "Kopi Rupa Roastery",
-    event: "Pengingat jatuh tempo terkirim",
+    event: "Notifikasi jadwal terkirim",
     meta: "WhatsApp",
   },
 ];
@@ -401,20 +413,20 @@ export const signalsArchitectureData = {
   eyebrow: "Arsitektur Data Terpadu",
   title: "Semua sinyal operasional, menyatu di satu inti sistem.",
   description:
-    "Setiap pergerakan stok, aktivitas tim penjualan, hingga persetujuan keuangan mengalir ke satu pusat data secara real-time tanpa input berulang.",
+    "Setiap pengajuan, aktivitas pengguna, transaksi, hingga persetujuan lintas divisi mengalir ke satu pusat data secara real-time tanpa input berulang.",
   tabs: [
     {
       id: "sync",
       title: "Sinkronisasi Lintas Divisi",
       description:
-        "Pesanan penjualan otomatis memotong stok gudang yang tepat dan menyiapkan draf faktur di modul keuangan tanpa rekonsiliasi manual.",
-      caption: "3 divisi tersinkron",
+        "Perubahan status di satu modul otomatis memperbarui data terkait di modul lain, dari portal pengguna hingga laporan operasional, tanpa rekonsiliasi manual.",
+      caption: "Lintas modul tersinkron",
     },
     {
       id: "automation",
       title: "Otomasi & Deteksi Dini",
       description:
-        "Sistem memantau batas aman persediaan, tagihan jatuh tempo, dan aturan persetujuan secara berkala lalu mengirim peringatan tepat waktu.",
+        "Sistem memantau tenggat waktu, batas ambang operasional, dan aturan persetujuan secara berkala lalu mengirim peringatan tepat waktu.",
       caption: "Pemantauan aturan aktif",
     },
     {

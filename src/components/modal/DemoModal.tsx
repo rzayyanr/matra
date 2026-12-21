@@ -13,10 +13,10 @@ import { MatraLogo } from "@/components/brand/MatraLogo";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 
 const NEED_OPTIONS: NeedOption[] = [
-  "ERP",
-  "CRM",
-  "Sistem Custom",
-  "Landing Page",
+  "Aplikasi Web & Sistem Custom",
+  "Sistem Operasional (ERP/CRM)",
+  "Website & Landing Page",
+  "Integrasi & Migrasi Data",
 ];
 
 interface DemoModalProps {
@@ -29,7 +29,7 @@ export function DemoModal({ defaultNeed, onClose }: DemoModalProps) {
   const [company, setCompany] = useState("");
   const [contact, setContact] = useState("");
   const [needs, setNeeds] = useState<NeedOption[]>(
-    defaultNeed ? [defaultNeed] : ["ERP"]
+    defaultNeed ? [defaultNeed] : ["Aplikasi Web & Sistem Custom"]
   );
   const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -109,7 +109,7 @@ export function DemoModal({ defaultNeed, onClose }: DemoModalProps) {
     setName("");
     setCompany("");
     setContact("");
-    setNeeds(defaultNeed ? [defaultNeed] : ["ERP"]);
+    setNeeds(defaultNeed ? [defaultNeed] : ["Aplikasi Web & Sistem Custom"]);
     setNotes("");
     setErrors({});
   };
@@ -360,7 +360,7 @@ export function DemoModal({ defaultNeed, onClose }: DemoModalProps) {
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="cth. Saat ini pencatatan stok masih di Excel, ingin rapi untuk 3 gudang."
+                  placeholder="cth. Ingin membangun aplikasi internal atau sistem operasional untuk menggantikan proses manual di spreadsheet."
                   className="w-full resize-none rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-sm text-[#0A0A0A] placeholder:text-[#A3A3A3] focus:border-[#0A0A0A] focus:outline-none"
                 />
               </div>
