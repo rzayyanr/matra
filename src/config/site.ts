@@ -1,4 +1,7 @@
 export type NeedOption =
+  | "Matra LMS"
+  | "Matra ERP"
+  | "Matra CRM"
   | "Aplikasi Web & Sistem Custom"
   | "Sistem Operasional (ERP/CRM)"
   | "Website & Landing Page"
@@ -47,9 +50,9 @@ const whatsappNumber = normalizeWhatsAppNumber(
 
 export const siteConfig = {
   name: "Matra",
-  tagline: "Studio Sistem Digital, Aplikasi Custom & Transformasi Bisnis Indonesia",
+  tagline: "Ekosistem Software untuk Bisnis dan Lembaga di Indonesia",
   description:
-    "Matra membantu bisnis dan institusi di Indonesia beralih dari proses manual dan spreadsheet terpecah ke aplikasi web custom, sistem operasional (ERP, CRM, portal, LMS), serta website bisnis yang rapi dan terukur.",
+    "Ekosistem software untuk mendukung pertumbuhan bisnis dan lembaga di Indonesia: produk Matra LMS, ERP, dan CRM yang saling terhubung, serta pengembangan aplikasi web dan sistem custom.",
   /**
    * Nomor WhatsApp bisnis Matra
    * (format internasional tanpa tanda + atau spasi, contoh: 6281234567890).
@@ -59,7 +62,7 @@ export const siteConfig = {
   email: "halo@matra.id",
   location: "Jakarta, Indonesia",
   defaultWhatsAppMessage:
-    "Halo tim Matra, saya ingin berdiskusi mengenai pembuatan sistem digital atau aplikasi custom untuk organisasi kami.",
+    "Halo tim Matra, saya ingin berdiskusi mengenai produk Matra atau pembuatan sistem custom untuk bisnis/lembaga kami.",
 };
 
 export function buildWhatsAppUrl(message: string): string {

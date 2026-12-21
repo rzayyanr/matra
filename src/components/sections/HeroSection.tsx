@@ -3,7 +3,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { heroData } from "@/data/landing";
 import { useDemoModal } from "@/components/modal/DemoModalProvider";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
@@ -11,7 +10,6 @@ import { HeroAuroraBackground } from "./HeroAuroraBackground";
 
 export function HeroSection() {
   const { openDemoModal } = useDemoModal();
-  const whatsappUrl = buildWhatsAppUrl(siteConfig.defaultWhatsAppMessage);
 
   return (
     <>
@@ -49,17 +47,15 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.16, ease: EASE_OUT_EXPO }}
             className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"
           >
-            <button
-              type="button"
-              onClick={() => openDemoModal()}
+            <a
+              href="#produk"
               className="inline-flex items-center justify-center rounded-md bg-[#0A0A0A] px-6 py-3.5 text-sm font-medium text-white transition-all hover:bg-[#262626] active:scale-[0.98]"
             >
               {heroData.primaryCta}
-            </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            </a>
+            <button
+              type="button"
+              onClick={() => openDemoModal("Aplikasi Web & Sistem Custom")}
               className="group inline-flex items-center justify-center gap-1.5 rounded-md border border-[#EAEAEA] bg-white px-6 py-3.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#D4D4D4] hover:bg-[#FAFAFA]"
             >
               {heroData.secondaryCta}
@@ -67,7 +63,7 @@ export function HeroSection() {
                 className="h-4 w-4 text-[#737373] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 strokeWidth={1.5}
               />
-            </a>
+            </button>
           </motion.div>
         </div>
 

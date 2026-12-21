@@ -132,7 +132,7 @@ export function PlatformBento() {
                 Alur Kerja & Sistem Operasional
               </h3>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#525252]">
-                Hubungkan proses inti organisasi dalam satu alur data, mulai
+                Hubungkan proses inti Anda dalam satu alur data, mulai
                 dari pengajuan, operasional harian, hingga pencatatan dan
                 pelaporan otomatis.
               </p>
@@ -277,7 +277,7 @@ export function PlatformBento() {
               <p className="mt-2 text-sm leading-relaxed text-[#525252]">
                 Atur alur persetujuan berjenjang, pengingat jadwal, hingga
                 notifikasi otomatis ke WhatsApp dan email sesuai aturan
-                organisasi Anda.
+                internal Anda.
               </p>
             </div>
 

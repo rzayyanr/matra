@@ -19,9 +19,9 @@ export function Footer() {
           <div className="md:col-span-5">
             <MatraLogo size={22} />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#525252]">
-              Studio sistem dan transformasi digital untuk bisnis dan institusi
-              Indonesia. Aplikasi web custom, sistem operasional terpadu, serta
-              website bisnis.
+              Ekosistem software untuk mendukung pertumbuhan bisnis dan lembaga
+              di Indonesia. Produk Matra LMS, ERP, dan CRM, serta pengembangan
+              sistem custom.
             </p>
             <p className="mt-4 font-mono text-xs text-[#737373]">
               {siteConfig.location}
@@ -30,7 +30,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="text-xs font-medium text-[#0A0A0A]">Solusi</h3>
+              <h3 className="text-xs font-medium text-[#0A0A0A]">Layanan</h3>
               <ul className="mt-3 space-y-2.5 text-sm text-[#525252]">
                 <li>
                   <Link
