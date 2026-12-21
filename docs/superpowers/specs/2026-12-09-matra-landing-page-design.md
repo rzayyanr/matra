@@ -100,7 +100,7 @@ The engineering principles panel is no longer on the landing page; it lives on `
 - **Partners (`partnersData.partners: PartnerItem[]`)**: Required `id`, `slug`, `name`, `role`, `about`, `built`; optional `logo` (`emblemSrc`, `wordmarkSrc`), `location`, `website`, `deliverables`. Logo assets live in `public/partners/<slug>/` as transparent PNGs; only their alpha channel is used (mask).
 
 ## 9. Open Content Gaps
-- Only `mash-studio` is a real partner. Entries `mitra-2` to `mitra-12` are placeholders with empty `name`, `about`, and `built`, and their detail pages show fallback copy.
+- Only real partners are listed (currently `mash-studio`). The `/partner` grid sizes its columns to the tiles, and when no partner is hidden behind `visibleCount` the last tile is a "Bangun bersama kami" button that opens the Demo modal.
 
 ## 10. Verification Checklist
 - `npm run lint` passes with zero errors/warnings.
