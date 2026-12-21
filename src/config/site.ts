@@ -45,11 +45,22 @@ function formatWhatsAppDisplay(digits: string): string {
 }
 
 const whatsappNumber = normalizeWhatsAppNumber(
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
+);
+
+/**
+ * URL publik situs, dipakai untuk link absolut (Open Graph, sitemap, robots).
+ * Ubah lewat NEXT_PUBLIC_SITE_URL saat domain sendiri sudah aktif.
+ */
+const DEFAULT_SITE_URL = "https://matra-sigma.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(
+  /\/+$/,
+  "",
 );
 
 export const siteConfig = {
   name: "Matra",
+  url: siteUrl,
   tagline: "Ekosistem Software untuk Bisnis dan Lembaga di Indonesia",
   description:
     "Ekosistem software untuk mendukung pertumbuhan bisnis dan lembaga di Indonesia: produk Matra LMS, ERP, dan CRM yang saling terhubung, serta pengembangan aplikasi web dan sistem custom.",

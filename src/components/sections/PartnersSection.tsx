@@ -11,6 +11,7 @@ import {
   useSpring,
 } from "motion/react";
 import { PartnerItem, partnersData } from "@/data/landing";
+import { useDemoModal } from "@/components/modal/DemoModalProvider";
 import { EASE_OUT_EXPO, Reveal } from "@/components/motion/MotionPrimitives";
 import { PartnerLogo } from "./PartnerLogo";
 
@@ -84,9 +85,18 @@ export function PartnersSection() {
   const [moreOpen, setMoreOpen] = useState(false);
   const visiblePartners = partnersData.partners.slice(
     0,
-    partnersData.visibleCount
+    partnersData.visibleCount,
   );
   const hiddenPartners = partnersData.partners.slice(partnersData.visibleCount);
+  const { openDemoModal } = useDemoModal();
+  // Kolom mengikuti jumlah tile (partner + tile terakhir) agar grid tidak bolong.
+  const tileCount = Math.min(visiblePartners.length + 1, 4);
+  const gridColsClass =
+    tileCount >= 4
+      ? "md:grid-cols-4"
+      : tileCount === 3
+        ? "md:grid-cols-3"
+        : "md:grid-cols-2";
 
   useEffect(() => {
     if (!moreOpen) {
@@ -122,7 +132,9 @@ export function PartnersSection() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-10">
-          <div className="grid grid-cols-2 border-l border-t border-[#EAEAEA] md:grid-cols-4">
+          <div
+            className={`grid grid-cols-2 border-l border-t border-[#EAEAEA] ${gridColsClass}`}
+          >
             {visiblePartners.map((partner) =>
               partner.logo ? (
                 <PartnerLogoTile
@@ -150,21 +162,37 @@ export function PartnersSection() {
                     <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
                   </span>
                 </Link>
-              )
+              ),
             )}
 
-            <button
-              type="button"
-              onClick={() => setMoreOpen(true)}
-              aria-expanded={moreOpen}
-              aria-controls="partners-more-dialog"
-              aria-label={`Lihat ${hiddenPartners.length} partner lainnya`}
-              className="flex min-h-[148px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
-            >
-              <span className="text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
-                {hiddenPartners.length}+
-              </span>
-            </button>
+            {hiddenPartners.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setMoreOpen(true)}
+                aria-expanded={moreOpen}
+                aria-controls="partners-more-dialog"
+                aria-label={`Lihat ${hiddenPartners.length} partner lainnya`}
+                className="flex min-h-[148px] items-center justify-center border-b border-r border-[#EAEAEA] px-4 py-8 transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+              >
+                <span className="text-lg font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                  {hiddenPartners.length}+
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openDemoModal()}
+                className="group flex min-h-[148px] flex-col items-center justify-center gap-2 border-b border-r border-[#EAEAEA] px-4 py-8 text-center transition-colors hover:bg-[#FAFAFA] focus-visible:bg-[#FAFAFA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0A0A0A]"
+              >
+                <span className="text-base font-semibold tracking-[-0.02em] text-[#0A0A0A]">
+                  Bangun bersama kami
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#737373]">
+                  Jadwalkan demo
+                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+                </span>
+              </button>
+            )}
           </div>
         </Reveal>
       </div>
@@ -247,7 +275,7 @@ export function PartnersSection() {
                         <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
                       </span>
                     </Link>
-                  )
+                  ),
                 )}
               </div>
             </motion.div>
